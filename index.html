@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f6b4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تلاوات التركي">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEj0lEQVR4nO3dwVHcMBSHcZHhTqoJHXDKDDSQCkg5dEADHHKiA1INBXDIwZnNxvjvlWVLeu/p+50JSPbHs9fLbK5uHu8TsORL7wXALuKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjXvRfQzevtR+ZX3r0NepQG2nZ+Dev/cJxWgu+zOIjM7xk7lLB7q5GF+ilRE4m2qzZNqB8arJI4m+mSxeIawiQSYRsWsjgXJhH3zzmslXFidmH5HNdt/+h7HyFeJ4f9Mk4cLXXGX9Qej7XTEeJsuUbKyDnNn5f6evvhq48rR/+NV8cy9p9Uj89C3Cy0SxkHnsjTt3I0P3yssn0Z9c6flzKSizgal+Ho5NVm/UC0LIMsZkwfjmZlkMUiuw/BKKM7o3FQhgUWD02bMsjiIqOTozbKyGEujgZjgzIy2YqDMkyxFUdtlLGJoThqjw3K2MpKHEbei8c5K3HUxtgoYCIOLig2mYijKsoo1j8O7jbM6h9HVYyNPYLHgT06x1H1msLY2InJAalnHIwN45gckGLGwdg4RMw4cIhucfDsy76Ak4NrylECxoGj8EtWS4CPtvW3YvsWb6c8fn5Ln8tK4LvR9a352ni0e46+v5o5595RH9Hi6Cj/rHvpgzggEccxtg4DF8ODOCARByTigEQckIgDEnEcY+vDNxfP0YkDEnEcJn8YuBgbKV4cfR8u5Zx1L2WkXnE4OkBbrW/N18Y9rdWLqQD+2AeSxxpmot1z4EAB43DxhqcL3eIIMHXDCzg5cJSYcXBlOUTMOHCInnFUve1geOzH5IDUOQ6Gh2VMDkjB42B47NE/Dp6GmdU/jtoYHsVMxFF7eNBHGRNxNEAfBazEwZ2HQVbiSFxc7DEURwP0sYmtOBpcXOgjn604En1YYi6ONugjh8U42rxyeb39IJF1FuNIDV/Z0scKo3Ek+jDAbhypbR8k8pnpOFLbJ6ckMmM9jtT8yTqJnDiII/V456VeIo7Ku7p5vO+9hlwdD+v+Ok+Ld/QWo6c4kplfu5wTvLhUR2Ukd3EkM30U8FVG8vj5HIsfjWKcuywmPm5IP3N0uB0tdcZrHCmlu7frguP+7cevGotZVLZCOxzHMSnro0EirrOYuN9AKr0Lmfr4/fy90noCCLKNZCORMFlMQm0mnZ2eTZXsTCRYEycxd5WKBklBIlGzmETeW/r/5GWGcjGR2EGc8/eEdKf3p5f8L54SGaeGmUG3nenvK963h87r6MT9c44G3p9eNs2bMIgj14CJEMc2QyVCHCUGSYQ4yoVPhFcr5b7+fOi9hLqIo0T4LCbEsc0gWUyII9dQWUyI47IBs5gQx5phs5gQx7LBs5gQxxxZnBDHP2QxQxwpkYUwehxksWLcOMjiohHjIItMw/0NKfLxlj0k4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJD+ALe0XLM7dhwmAAAAAElFTkSuQmCC">
+<title>تلاوات الشيخ بدر التركي</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#1d2a24;--mute:#6b766f;--acc:#0f6b4f;--acc2:#c9a24b;--line:#e4dfd2}
+body.dark{--bg:#0f1714;--card:#18231e;--ink:#eef2ee;--mute:#9aaba2;--acc:#3fbf93;--acc2:#d9b45f;--line:#26342d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;padding-bottom:84px}
+header{background:linear-gradient(135deg,#0b4f3a,#0f6b4f);color:#fff;padding:22px 18px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{margin:0;font-size:22px}
+.sub{opacity:.85;font-size:14px;margin-top:4px}
+.btn{background:rgba(255,255,255,.15);border:0;color:inherit;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 14px;border-radius:20px;font:inherit;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:860px;margin:0 auto;padding:14px}
+h2{font-size:18px;margin:18px 0 10px;color:var(--acc)}
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:10px}
+.item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:8px}
+.item img{width:96px;height:54px;object-fit:cover;border-radius:8px;flex:none;cursor:pointer;background:#0002}
+.meta{flex:1;min-width:0;cursor:pointer}
+.ttl{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.info{font-size:12px;color:var(--mute);margin-top:2px}
+.ic{font-size:13px!important;border:0;background:transparent;color:var(--mute);font-size:20px;cursor:pointer;padding:6px}
+.ic.fav{color:var(--acc2)}
+.item.playing{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.surah{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;font-size:14px}
+.surah small{display:block;color:var(--mute);margin-top:4px}
+.surah.playing{border-color:var(--acc)}
+.short{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:9/16;background:#000}
+.short img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.bd{position:absolute;top:6px;right:6px;z-index:1;background:var(--acc2);color:#000;border-radius:50%;width:24px;height:24px;font-size:12px;display:flex;align-items:center;justify-content:center}.short span{position:absolute;inset:auto 0 0 0;padding:8px;font-size:12px;color:#fff;background:linear-gradient(transparent,#000c)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:4px 0 6px}.tile{border:0;border-radius:14px;padding:18px 8px;background:linear-gradient(135deg,#0f6b4f,#14916a);color:#fff;font:inherit;font-size:16px;cursor:pointer}.note{color:var(--mute);font-size:13px;margin-bottom:10px}.empty{color:var(--mute);text-align:center;padding:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;line-height:1.9}
+.card a{color:var(--acc)}
+.pl{display:flex;gap:8px;margin-bottom:10px}
+#player{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);z-index:9}
+#vid{width:200px;aspect-ratio:16/9;background:#000;position:absolute;bottom:100%;inset-inline-start:10px;margin-bottom:6px;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px #0005}
+#vid.show{width:min(560px,calc(100vw - 20px))}
+#player.idle #vid{display:none}
+#vid iframe,#yt{width:100%;height:100%;border:0}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;max-width:860px;margin:0 auto}
+.bar .t{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .ic{color:var(--ink)}
+.bar .on{color:var(--acc)}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:10px;z-index:20;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><h1>تلاوات الشيخ بدر التركي</h1><div class="sub">إمام وخطيب المسجد الحرام · استمع وتصفّح وشارك</div></div>
+ <button class="btn" id="mode" title="الوضع الليلي">ليلي</button></div>
+</header>
+<nav id="nav"></nav>
+<main id="view"></main>
+<div id="player" class="idle">
+ <div id="vid"><div id="yt"></div></div>
+ <div class="prog"><i id="pbar"></i></div>
+ <div class="bar">
+  <button class="ic" id="pvid" title="إظهار الفيديو">فيديو</button>
+  <div class="t" id="ptitle">اختر تلاوة للاستماع</div>
+  <button class="ic" id="prev" title="السابق">⏮</button>
+  <button class="ic" id="pp" title="تشغيل/إيقاف">▶</button>
+  <button class="ic" id="next" title="التالي">⏭</button>
+  <button class="ic" id="rep" title="إعادة">تكرار</button>
+  <button class="ic" id="share" title="مشاركة">مشاركة</button>
+ </div>
+</div>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const tabs=[['home','الرئيسية'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['about','عن الشيخ']];
+let tab='home',queue=[],qi=-1,repeat=false,player=null,ready=false,pendingId=null,q='';
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let favs=LS('favs',[]),lists=LS('lists',{'قائمتي':[]}),resume=LS('resume',{});
+const save=()=>{localStorage.setItem('favs',JSON.stringify(favs));localStorage.setItem('lists',JSON.stringify(lists))};
+const all={};['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases'].forEach(k=>DATA[k].forEach(x=>all[x.id]=all[x.id]||x));
+const fmt=s=>{if(!s)return'';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(c).padStart(2,'0')};
+const views=v=>v>=1e6?(v/1e6).toFixed(1)+' مليون':v>=1e3?Math.round(v/1e3)+' ألف':v;
+const clean=t=>t.replace(/#\S+/g,'').replace(/\s*\|\s*/g,' · ').trim();
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function nav(){ $('#nav').innerHTML=tabs.map(([k,n])=>`<button class="${k==tab?'on':''}" data-t="${k}">${n}</button>`).join('');
+ $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;q='';render();scrollTo(0,0)}}}
+function row(x,list,i){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}">
+ <img loading="lazy" src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" data-play="${x.id}" alt="">
+ <div class="meta" data-play="${x.id}"><div class="ttl">${esc(clean(x.t))}</div><div class="info">${fmt(x.d)}${x.h?' · '+x.h:''}${x.v?' · '+views(x.v)+' مشاهدة':''}</div></div>
+ <button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button><button class="ic" data-add="${x.id}" title="إضافة لقائمة">＋</button></div>`}
+function listHTML(items){return items.length?items.map((x,i)=>row(x)).join(''):'<div class="empty">لا توجد نتائج</div>'}
+function searchBox(ph){return `<input class="search" id="q" placeholder="${ph}" value="${esc(q)}">`}
+function render(){nav();const v=$('#view');let h='';
+ if(tab=='home'){h=`<div class="tiles">${[['khutab','الخطب','🕌'],['fard','الفروض',''],['taraweeh','التراويح',''],['mushaf','المصحف المرتل',''],['releases','الإصدارات','']].map(([k,n])=>`<button class="tile" data-go="${k}">${n}</button>`).join('')}</div>`+`<h2>آخر الإضافات</h2>`+DATA.latest.slice(0,5).map(x=>row(x)).join('')+`<h2>أحدث الفروض</h2>`+DATA.fard.slice(0,2).map(x=>row(x)).join('')+`<h2>أحدث الخطب</h2>`+DATA.khutab.slice(0,3).map(x=>row(x)).join('')+`<h2 style="display:none"></h2>`+DATA.latest.slice(0,8).map(x=>row(x)).join('')+`<h2>تلاوات مميزة</h2>`+DATA.top.slice(0,6).map(x=>row(x)).join('')+`<h2>أحدث اللقطات</h2><div class="grid">`+DATA.shorts.slice(0,6).map(sh).join('')+`</div>`;queueSrc=()=>DATA.latest}
+ else if(tab=='library'){const r=DATA.library.filter(x=>!q||x.t.includes(q));h=searchBox('ابحث عن سورة أو تلاوة...')+`<div id="res">${listHTML(r.slice(0,80))}</div>`+(r.length>80?`<div class="empty">يظهر أول 80 من ${r.length}، استخدم البحث للتضييق</div>`:'');}
+
+ else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات. التاريخ الهجري يظهر حين يذكره عنوان المقطع، وبعضها من جامع النصيان.</div>`+listHTML(DATA.khutab)+`<h2>محاضرات ودروس</h2>`+listHTML(DATA.lectures)}
+ else if(tab=='fard'){h=`<h2>الفروض من الحرم المكي</h2><div class="note">صلوات الشيخ بدر التركي في الحرم المكي كما تنشرها قناة وكالة شؤون الأئمة والمؤذنين في يوتيوب. تُحدَّث القائمة تلقائياً.</div>`+listHTML(DATA.fard)}
+ else if(tab=='taraweeh'){h=`<h2>التراويح والتهجد</h2>`+listHTML(DATA.taraweeh)}
+ else if(tab=='releases'){h=`<h2>الإصدارات</h2>`+listHTML(DATA.releases)}
+ else if(tab=='top'){h=`<h2>الأكثر استماعاً</h2>`+listHTML(DATA.top)}
+ else if(tab=='shorts'){h=`<h2>أحدث ١٠ لقطات</h2><div class="grid">`+DATA.shorts.slice(0,10).map((x,i)=>sh(x,i+1)).join('')+`</div><h2>لقطات سابقة</h2><div class="grid">`+DATA.shorts.slice(10).map(sh).join('')+`</div>`}
+ else if(tab=='mushaf'){h=`<h2>المصحف المرتل</h2><div class="grid">`+DATA.mushaf.map((x,i)=>`<div class="surah ${queue[qi]==x.id?'playing':''}" data-play="${x.id}" data-src="mushaf">${x.t}<small>${i+1} · ${fmt(x.d)}</small></div>`).join('')+`</div><h2>سور كاملة من الحرم</h2>`+listHTML(DATA.complete)}
+ else if(tab=='fav'){h=`<h2>المفضلة</h2>`+listHTML(favs.map(i=>all[i]).filter(Boolean))+`<h2>قوائم التشغيل</h2><div class="pl"><input class="search" id="newpl" placeholder="اسم قائمة جديدة" style="margin:0"><button class="btn" style="background:var(--acc)" id="mkpl">إنشاء</button></div>`+Object.entries(lists).map(([n,ids])=>`<h2 style="font-size:15px">${esc(n)} (${ids.length})</h2>`+listHTML(ids.map(i=>all[i]).filter(Boolean))).join('')+`<div class="empty">المفضلة والقوائم محفوظة على هذا الجهاز.</div>`}
+ else if(tab=='about'){h=`<h2>عن الشيخ</h2><div class="card">فضيلة الشيخ بدر بن محمد التركي، إمام وخطيب المسجد الحرام. يضم الموقع تلاوات الشيخ المنشورة على قناته الرسمية في يوتيوب.<br><br>
+ <a href="https://www.youtube.com/@B_m_turki" target="_blank" rel="noopener">قناة التلاوات على يوتيوب</a><br><a href="https://www.youtube.com/@Badr-Al-Turki" target="_blank" rel="noopener">قناة البث المباشر على يوتيوب</a><br><br><small>كل المحتوى مضمّن من يوتيوب ويعود لأصحابه.</small></div>`}
+ v.innerHTML=h;const qi_=$('#q');if(qi_)qi_.oninput=e=>{q=e.target.value;const r=DATA.library.filter(x=>!q||x.t.includes(q));$('#res').innerHTML=listHTML(r.slice(0,80))}}
+function sh(x,n){return `<div class="short" data-play="${x.id}">${n?`<b class="bd">${n}</b>`:''}<img loading="lazy" src="https://i.ytimg.com/vi/${x.id}/hq720.jpg" onerror="this.src='https://i.ytimg.com/vi/${x.id}/hqdefault.jpg'" alt=""><span>${esc(clean(x.t))}</span></div>`}
+let queueSrc=()=>DATA.library;
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){tab=g.dataset.go;q='';render();scrollTo(0,0);return}
+ const p=e.target.closest('[data-play]');const f=e.target.closest('[data-fav]');const a=e.target.closest('[data-add]');
+ if(f){const id=f.dataset.fav;favs=favs.includes(id)?favs.filter(i=>i!=id):[...favs,id];save();render();return}
+ if(a){const id=a.dataset.add;const n=Object.keys(lists);const name=prompt('أضف إلى قائمة:\n'+n.join('، '),n[0]);if(name&&lists[name]){if(!lists[name].includes(id))lists[name].push(id);save();toast('تمت الإضافة')}else if(name){lists[name]=[id];save();toast('أُنشئت القائمة وأُضيفت التلاوة')}return}
+ if(e.target.id=='mkpl'){const n=$('#newpl').value.trim();if(n&&!lists[n]){lists[n]=[];save();render()}return}
+ if(p){const id=p.dataset.play;let src;const parent=p.closest('#view');
+  if(tab=='mushaf'&&p.dataset.src)src=DATA.mushaf;else if(tab=='fav')src=favs.map(i=>all[i]).filter(Boolean);else if(tab=='shorts'||p.classList.contains('short'))src=DATA.shorts;else if(tab=='top')src=DATA.top;else if(DATA[tab])src=DATA[tab];else if(tab=='home')src=DATA.latest.slice(0,8);else src=DATA.library.filter(x=>!q||x.t.includes(q));
+  if(!src.find(x=>x.id==id))src=[all[id]];queue=src.map(x=>x.id);qi=queue.indexOf(id);play(id)}});
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function play(id){const x=all[id];document.getElementById('player').classList.remove('idle');$('#ptitle').textContent=clean(x.t);$('#pp').textContent='⏸';document.title=clean(x.t);
+ if(ready){player.loadVideoById({videoId:id,startSeconds:resume[id]||0})}else{pendingId=id;boot()}
+ document.querySelectorAll('.item,.surah').forEach(el=>el.classList.toggle('playing',el.dataset.id==id||el.dataset.play==id))}
+let booted=false;function boot(){if(booted)return;booted=true;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{height:'100%',width:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pendingId)player.loadVideoById({videoId:pendingId,startSeconds:resume[pendingId]||0})},onStateChange:e=>{$('#pp').textContent=e.data==1?'⏸':'▶';if(e.data==0){if(repeat)player.playVideo();else step(1)}}}})};
+function step(d){if(!queue.length)return;qi=(qi+d+queue.length)%queue.length;play(queue[qi])}
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);
+$('#pp').onclick=()=>{if(!ready)return;player.getPlayerState()==1?player.pauseVideo():player.playVideo()};
+$('#rep').onclick=e=>{repeat=!repeat;e.currentTarget.classList.toggle('on',repeat)};
+$('#pvid').onclick=()=>{const v=$('#vid');v.classList.toggle('show');$('#pvid').textContent=v.classList.contains('show')?'تصغير':'فيديو'};
+$('#share').onclick=()=>{const id=queue[qi];if(!id)return;const u='https://youtu.be/'+id;if(navigator.share)navigator.share({title:$('#ptitle').textContent,url:u});else{navigator.clipboard&&navigator.clipboard.writeText(u);toast('تم نسخ الرابط')}};
+setInterval(()=>{if(ready&&player.getCurrentTime){const d=player.getDuration()||1,c=player.getCurrentTime();$('#pbar').style.width=(c/d*100)+'%';if(queue[qi]&&player.getPlayerState()==1){resume[queue[qi]]=Math.floor(c);localStorage.setItem('resume',JSON.stringify(resume))}}},2000);
+$('#mode').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark')?1:'')};
+if(localStorage.getItem('dark'))document.body.classList.add('dark');
+fetch('fard.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(Array.isArray(j)&&j.length){DATA.fard=j;j.forEach(x=>all[x.id]=x);if(tab=='fard')render()}}).catch(()=>{});
+if(location.hash&&tabs.some(t=>t[0]==location.hash.slice(1)))tab=location.hash.slice(1);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script>
+</body>
+</html>
