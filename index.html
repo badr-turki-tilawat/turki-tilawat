@@ -43,7 +43,7 @@ h2{font-size:18px;margin:18px 0 10px;color:var(--acc)}
 .short{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:9/16;background:#000}
 .short img{width:100%;height:100%;object-fit:cover;opacity:.85}
 .bd{position:absolute;top:6px;right:6px;z-index:1;background:var(--acc2);color:#000;border-radius:50%;width:24px;height:24px;font-size:12px;display:flex;align-items:center;justify-content:center}.short span{position:absolute;inset:auto 0 0 0;padding:8px;font-size:12px;color:#fff;background:linear-gradient(transparent,#000c)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:4px 0 6px}.tile{border:0;border-radius:14px;padding:18px 8px;background:linear-gradient(135deg,#0f6b4f,#14916a);color:#fff;font:inherit;font-size:16px;cursor:pointer}.note{color:var(--mute);font-size:13px;margin-bottom:10px}.empty{color:var(--mute);text-align:center;padding:30px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.tile{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:8px;text-align:center}.tile:active{border-color:var(--acc)}.tile .tic{font-size:36px;line-height:1}.note{color:var(--mute);font-size:13px;margin-bottom:10px}.empty{color:var(--mute);text-align:center;padding:30px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;line-height:1.9}
 .card a{color:var(--acc)}
 .pl{display:flex;gap:8px;margin-bottom:10px}
@@ -90,6 +90,7 @@ body.fullp #player{z-index:40;background:transparent;border:0}body.fullp #player
 .fold{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .fold .yr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 10px;text-align:center;cursor:pointer;font-size:22px;font-weight:700;color:var(--acc)}
 .fold .yr small{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:6px}
+.fic{display:block;width:34px;height:26px;margin:0 auto 8px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230f6b4f' d='M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E")}
 .back{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;color:var(--ink)}
 </style>
 </head>
@@ -108,9 +109,9 @@ document.getElementById('senter').onclick=go;setTimeout(go,3500)})();
 </header>
 <nav id="nav"></nav>
 <main id="view"></main>
-<div id="full"><div class="fh"><button id="fclose" title="رجوع">▾</button><b>التشغيل</b><button id="fyt" title="فتح في يوتيوب">↗</button></div>
+<div id="full"><div class="fh"><button id="fclose" title="رجوع">▾</button><b id="fhead">التشغيل</b><button id="fyt" title="فتح في يوتيوب">↗</button></div>
  <div id="fbody"><div id="fpic"></div><div id="ftitle"></div><div id="fsub">الشيخ بدر التركي</div>
- <div class="frow"><button id="fshare" title="مشاركة">⤴</button><button id="ffav" title="مفضلة">☆</button><button id="frep" title="تكرار">⟳</button><button id="fspd" title="السرعة">1x</button></div>
+ <div class="frow"><button id="fshare" title="مشاركة">⤴</button><button id="ffav" title="مفضلة">☆</button><button id="frep" title="تكرار">⟳</button><button id="fvol" title="كتم الصوت">🔊</button><button id="fdl" title="تنزيل">⬇</button><button id="fspd" title="السرعة">1x</button></div>
  <div class="seek"><span id="ftc">0:00</span><input type="range" id="fseek" min="0" max="1000" value="0"><span id="ftd">0:00</span></div>
  <div class="fbig"><button id="fnext">⏮</button><button id="fb10" title="١٠ ثوانٍ للخلف">⏪</button><button id="fpp">▶</button><button id="ff10" title="١٠ ثوانٍ للأمام">⏩</button><button id="fprev">⏭</button></div>
  </div></div>
@@ -132,12 +133,12 @@ document.getElementById('senter').onclick=go;setTimeout(go,3500)})();
 <script src="audio2.js" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
-const tabs=[['home','الرئيسية'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['about','عن الشيخ']];
+const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['about','عن الشيخ']];
 let tab='home',queue=[],qi=-1,repeat=false,player=null,ready=false,pendingId=null,q='';
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let favs=LS('favs',[]),lists=LS('lists',{'قائمتي':[]}),resume=LS('resume',{});
 const save=()=>{localStorage.setItem('favs',JSON.stringify(favs));localStorage.setItem('lists',JSON.stringify(lists))};
-DATA.audio=window.AUDIO||[];const all={};['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases','audio'].forEach(k=>DATA[k].forEach(x=>all[x.id]=all[x.id]||x));
+DATA.audio=window.AUDIO||[];DATA.extra=[];{const sn={};['latest','library','khutab','fard','top','complete'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(/خسوف|كسوف/.test(x.t)&&x.d>0&&!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}}));DATA.lectures.forEach(x=>{if(!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}})}const all={};['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases','audio','extra'].forEach(k=>DATA[k].forEach(x=>all[x.id]=all[x.id]||x));
 const fmt=s=>{if(!s)return'';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(c).padStart(2,'0')};
 const views=v=>v>=1e6?(v/1e6).toFixed(1)+' مليون':v>=1e3?Math.round(v/1e3)+' ألف':v;
 const clean=t=>t.replace(/#\S+/g,'').replace(/\s*\|\s*/g,' · ').trim();
@@ -151,14 +152,16 @@ function row(x,list,i){const f=favs.includes(x.id);return `<div class="item ${qu
 function listHTML(items){return items.length?items.map((x,i)=>row(x)).join(''):'<div class="empty">لا توجد نتائج</div>'}
 function searchBox(ph){return `<input class="search" id="q" placeholder="${ph}" value="${esc(q)}">`}
 function render(){nav();const v=$('#view');let h='';
- if(tab=='home'){h=`<div class="tiles">${[['khutab','الخطب','🕌'],['fard','الفروض',''],['taraweeh','التراويح',''],['mushaf','المصحف المرتل',''],['releases','الإصدارات','']].map(([k,n])=>`<button class="tile" data-go="${k}">${n}</button>`).join('')}</div>`+`<h2>آخر الإضافات</h2>`+DATA.latest.slice(0,5).map(x=>row(x)).join('')+`<h2>أحدث الفروض</h2>`+DATA.fard.slice(0,2).map(x=>row(x)).join('')+`<h2>أحدث الخطب</h2>`+DATA.khutab.slice(0,3).map(x=>row(x)).join('')+`<h2 style="display:none"></h2>`+DATA.latest.slice(0,8).map(x=>row(x)).join('')+`<h2>تلاوات مميزة</h2>`+DATA.top.slice(0,6).map(x=>row(x)).join('')+`<h2>أحدث اللقطات</h2><div class="grid">`+DATA.shorts.slice(0,6).map(sh).join('')+`</div>`;queueSrc=()=>DATA.latest}
+ if(tab=='home'){const TL=[['fard','الفروض','🕋'],['taraweeh','التراويح','📿'],['mushaf','المصحف المرتل','📖'],['latest','آخر الإضافات','🆕'],['audio','الفروض صوتاً','🎵'],['audiot','التراويح صوتاً','🌙'],['khutab','الخطب','🕌'],['extra','منوعات','✨'],['library','التلاوات','🎧'],['releases','الإصدارات','💿'],['top','الأكثر استماعاً','⭐'],['shorts','اللقطات','🎬'],['fav','المفضلة','❤️'],['about','عن الشيخ','👤']];h=`<div class="tiles">`+TL.map(([k,n,i])=>`<button class="tile" data-go="${k}"><span class="tic">${i}</span>${n}</button>`).join('')+`</div>`;queueSrc=()=>DATA.latest}
+ else if(tab=='latest'){h=`<h2>آخر الإضافات</h2>`+listHTML(DATA.latest);queueSrc=()=>DATA.latest}
+ else if(tab=='extra'){const ks=DATA.extra.filter(x=>/خسوف|كسوف/.test(x.t));const lc=DATA.extra.filter(x=>!/خسوف|كسوف/.test(x.t));h=`<h2>الخسوف</h2><div class="note">صلاة الخسوف وخطبتها من المسجد الحرام، 15 ربيع الأول 1447هـ.</div>`+(ks.length?listHTML(ks):'<div class="empty">لا توجد مقاطع</div>')+`<h2>الندوات والمحاضرات</h2><div class="note">ندوات ومحاضرات ودروس خارج الحرم.</div>`+(lc.length?listHTML(lc):'<div class="empty">لا توجد مقاطع</div>')}
  else if(tab=='library'){const r=DATA.library.filter(x=>!q||x.t.includes(q));h=searchBox('ابحث عن سورة أو تلاوة...')+`<div id="res">${listHTML(r.slice(0,80))}</div>`+(r.length>80?`<div class="empty">يظهر أول 80 من ${r.length}، استخدم البحث للتضييق</div>`:'');}
 
- else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات. التاريخ الهجري يظهر حين يذكره عنوان المقطع، وبعضها من جامع النصيان.</div>`+fardHTML('khutab')+`<h2>محاضرات ودروس</h2>`+listHTML(DATA.lectures)}
- else if(tab=='fard'){h=`<h2>الفروض من الحرم المكي</h2><div class="note">صلوات الشيخ بدر التركي في الحرم المكي كما تنشرها قناة وكالة شؤون الأئمة والمؤذنين في يوتيوب. تُحدَّث القائمة تلقائياً.</div>`+fardHTML()}
+ else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات. التاريخ الهجري يظهر حين يذكره عنوان المقطع، وبعضها من جامع النصيان.</div>`+fardHTML('khutab')}
+ else if(tab=='fard'){h=`<h2>الفروض من الحرم المكي</h2><div class="note">صلوات الشيخ بدر التركي في الحرم المكي كما تنشرها قناة وكالة شؤون الأئمة والمؤذنين في يوتيوب. تُحدَّث القائمة تلقائياً. للتشغيل في الخلفية وشاشة القفل استخدم تبويب «الفروض صوتاً».</div>`+fardHTML()}
  else if(tab=='audiot'){h=`<h2>التراويح صوتاً</h2><div class="note">ليالي التراويح والتهجد كما نشرها المصدر. المصدر: archive.org (أرشيف الإنترنت). التسجيلات الكاملة طويلة وقد تحتاج وقتاً للبدء.</div>`+audioHTML('t')}
  else if(tab=='audio'){h=`<h2>الفروض صوتاً</h2><div class="note">تسجيلات صوتية كاملة لصلوات الشيخ بدر التركي في الحرم المكي. المصدر: Haramain Recordings (haramain.info). تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f')}
- else if(tab=='taraweeh'){h=`<h2>التراويح والتهجد</h2>`+fardHTML('taraweeh')}
+ else if(tab=='taraweeh'){h=`<h2>التراويح والتهجد</h2><div class="note">مقاطع فيديو من يوتيوب. للتشغيل في الخلفية وشاشة القفل استخدم تبويب «التراويح صوتاً».</div>`+fardHTML('taraweeh')}
  else if(tab=='releases'){h=`<h2>الإصدارات</h2>`+fardHTML('releases')}
  else if(tab=='top'){h=`<h2>الأكثر استماعاً</h2>`+listHTML(DATA.top)}
  else if(tab=='shorts'){h=`<h2>أحدث ١٠ لقطات</h2><div class="grid">`+DATA.shorts.slice(0,10).map((x,i)=>sh(x,i+1)).join('')+`</div><h2>لقطات سابقة</h2><div class="grid">`+DATA.shorts.slice(10).map(sh).join('')+`</div>`}
@@ -189,7 +192,7 @@ const isPl=()=>isA?!AU.paused:(ready&&player.getPlayerState&&player.getPlayerSta
 const doPlay=()=>isA?AU.play():ready&&player.playVideo();const doPause=()=>isA?AU.pause():ready&&player.pauseVideo();
 const seekT=s=>{if(isA)AU.currentTime=Math.max(0,s);else if(ready)player.seekTo(Math.max(0,s),true)};
 AU.onended=()=>{if(repeat){AU.currentTime=0;AU.play()}else step(1)};AU.onplay=AU.onpause=()=>{$('#pp').textContent=AU.paused?'▶':'⏸';$('#fpp').textContent=AU.paused?'▶':'⏸'};
-function setAudioMode(x){isA=!!x.a;document.body.classList.toggle('aud',isA);$('#vid').style.display=isA?'none':'';$('#fsub').textContent=isA?(x.s+' · المصدر: '+(x.src||'Haramain Recordings')):'الشيخ بدر التركي';
+function setAudioMode(x){isA=!!x.a;document.body.classList.toggle('aud',isA);$('#vid').style.display=isA?'none':'';
  if(window.TURKI_PHOTO)$('#fpic').style.backgroundImage='url('+window.TURKI_PHOTO+')'}
 function play(id){const _x=all[id];setAudioMode(_x);if(isA){try{player&&player.pauseVideo&&player.pauseVideo()}catch(e){}}else AU.pause();setTimeout(()=>document.body.classList.contains('fullp')&&syncFull(),50);const x=all[id];document.getElementById('player').classList.remove('idle');$('#ptitle').textContent=clean(x.t);$('#pp').textContent='⏸';document.title=clean(x.t);try{setMS(Object.assign({id:id},x))}catch(e){}
  if(isA){AU.src=_x.a;AU.playbackRate=spds[si];AU.play().catch(()=>{})}else if(ready){player.loadVideoById({videoId:id,startSeconds:resume[id]||0})}else{pendingId=id;boot()}
@@ -207,7 +210,7 @@ function arow(x){const f=favs.includes(x.id);return `<div class="item ${queue[qi
 function lab(m){return m[0]=='h'?'سنة '+m.slice(1)+'هـ':MN[+m.slice(5)-1]+' '+m.slice(0,4)}
 function audioHTML(cat){const g={};DATA.audio.filter(x=>(x.c||'f')==cat).forEach(x=>(g[x.m]=g[x.m]||[]).push(x));const ms=Object.keys(g).sort((a,b)=>((a[0]=='h')-(b[0]=='h'))||b.localeCompare(a));
  if(fyear&&g[fyear])return `<button class="back" data-fback="1">→ الأشهر</button><h2>${lab(fyear)} · ${g[fyear].length} تسجيل</h2>`+g[fyear].map(arow).join('');
- return `<div class="fold">`+ms.map(m=>`<div class="yr" data-fyear="${m}">${lab(m)}<small>${g[m].length} تسجيل</small></div>`).join('')+`</div>`}
+ return `<div class="fold">`+ms.map(m=>`<div class="yr" data-fyear="${m}"><span class="fic"></span>${lab(m)}<small>(${g[m].length}) التسجيلات</small></div>`).join('')+`</div>`}
 let dip=null;const isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!standalone)$('#inst').style.display=''});
 if(isiOS&&!standalone)$('#inst').style.display='';
@@ -218,10 +221,10 @@ const AR='٠١٢٣٤٥٦٧٨٩';let fyear=null;
 const yearOf=x=>{const m=((x.h||'')+' '+x.t).replace(/[٠-٩]/g,c=>AR.indexOf(c)).match(/1[34]\d\d/);return m?m[0]:'غير مؤرخ'};
 function fardHTML(k){k=k||'fard';const items=DATA[k];const g={};items.forEach(x=>(g[yearOf(x)]=g[yearOf(x)]||[]).push(x));const und=(g['غير مؤرخ']||[]).length;if(und>items.length*0.5)return listHTML(items);const ys=Object.keys(g).sort((a,b)=>(a=='غير مؤرخ')-(b=='غير مؤرخ')||b.localeCompare(a));
  if(fyear&&g[fyear])return `<button class="back" data-fback="1">→ السنوات</button><h2>${fyear}هـ · ${g[fyear].length} مقطع</h2>`+listHTML(g[fyear]);
- return `<div class="fold">`+ys.map(y=>`<div class="yr" data-fyear="${y}">${y}هـ<small>${g[y].length} مقطع</small></div>`).join('')+`</div>`}
+ return `<div class="fold">`+ys.map(y=>`<div class="yr" data-fyear="${y}"><span class="fic"></span>${y}هـ<small>(${g[y].length}) التلاوات</small></div>`).join('')+`</div>`}
 document.addEventListener('click',e=>{const y=e.target.closest('[data-fyear]');if(y){fyear=y.dataset.fyear;render();scrollTo(0,0)}if(e.target.closest('[data-fback]')){fyear=null;render()}});
 function openFull(){document.body.classList.add('fullp');syncFull()}
-function syncFull(){const id=queue[qi];if(!id)return;const x=all[id];$('#ftitle').textContent=clean(x.t);$('#ffav').textContent=favs.includes(id)?'★':'☆';$('#frep').classList.toggle('on',repeat)}
+function syncFull(){const id=queue[qi];if(!id)return;const x=all[id];$('#ftitle').textContent=clean(x.t);$('#ffav').textContent=favs.includes(id)?'★':'☆';$('#frep').classList.toggle('on',repeat);const sn={home:'الرئيسية',latest:'آخر الإضافات',library:'التلاوات',khutab:'الخطب',fard:'الفروض',audio:'الفروض',audiot:'التراويح',taraweeh:'التراويح',releases:'الإصدارات',top:'الأكثر استماعاً',extra:'منوعات',shorts:'اللقطات',mushaf:'المصحف المرتل',fav:'المفضلة'}[tab]||'تلاوات';const yv=isA?lab(x.m||''):yearOf(x);const yr=isA?yv:(yv=='غير مؤرخ'?yv:yv+'هـ');$('#fhead').textContent=yr;$('#fsub').textContent=sn+' ‹ '+yr+(isA?' · المصدر: '+(x.src||'Haramain Recordings'):' · الشيخ بدر التركي');$('#fyt').style.display=isA?'none':''}
 $('#fclose').onclick=()=>document.body.classList.remove('fullp');
 $('#ptitle').onclick=()=>{if(queue[qi])openFull()};
 $('#fyt').onclick=()=>{const id=queue[qi];if(id)window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener')};
@@ -232,9 +235,11 @@ $('#fshare').onclick=()=>$('#share').click();
 $('#frep').onclick=()=>{$('#rep').click();syncFull()};
 $('#ffav').onclick=()=>{const id=queue[qi];if(!id)return;favs=favs.includes(id)?favs.filter(i=>i!=id):[...favs,id];save();syncFull()};
 const spds=[1,1.25,1.5,0.75];let si=0;$('#fspd').onclick=()=>{si=(si+1)%spds.length;if(isA)AU.playbackRate=spds[si];else ready&&player.setPlaybackRate(spds[si]);$('#fspd').textContent=spds[si]+'x'};
+$('#fvol').onclick=()=>{if(isA){AU.muted=!AU.muted;$('#fvol').textContent=AU.muted?'🔇':'🔊'}else if(ready&&player.isMuted){player.isMuted()?player.unMute():player.mute();$('#fvol').textContent=player.isMuted()?'🔇':'🔊'}};
+$('#fdl').onclick=()=>{const id=queue[qi];if(!id)return;const x=all[id];if(isA&&x.a)window.open(x.a,'_blank','noopener');else toast('التنزيل متاح للمقاطع الصوتية فقط')};
 let seeking=false;$('#fseek').oninput=()=>{seeking=true};$('#fseek').onchange=()=>{seekT($('#fseek').value/1000*durT());seeking=false};
 setInterval(()=>{if(!document.body.classList.contains('fullp'))return;const d=durT(),c=curT();$('#ftc').textContent=fmt(Math.floor(c))||'0:00';$('#ftd').textContent=fmt(Math.floor(d))||'0:00';if(!seeking&&d)$('#fseek').value=c/d*1000;$('#fpp').textContent=isPl()?'⏸':'▶'},500);
-setInterval(()=>{if(isA){const d=AU.duration||1;$('#pbar').style.width=(AU.currentTime/d*100)+'%';return}if(ready&&player.getCurrentTime){const d=player.getDuration()||1,c=player.getCurrentTime();$('#pbar').style.width=(c/d*100)+'%';if(queue[qi]&&player.getPlayerState()==1){resume[queue[qi]]=Math.floor(c);localStorage.setItem('resume',JSON.stringify(resume))}}},2000);
+setInterval(()=>{if(isA){const d=AU.duration||1;$('#pbar').style.width=(AU.currentTime/d*100)+'%';if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&AU.duration){try{navigator.mediaSession.setPositionState({duration:AU.duration,playbackRate:AU.playbackRate,position:AU.currentTime})}catch(e){}}return}if(ready&&player.getCurrentTime){const d=player.getDuration()||1,c=player.getCurrentTime();$('#pbar').style.width=(c/d*100)+'%';if(queue[qi]&&player.getPlayerState()==1){resume[queue[qi]]=Math.floor(c);localStorage.setItem('resume',JSON.stringify(resume))}}},2000);
 $('#mode').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark')?1:'')};
 if(localStorage.getItem('dark'))document.body.classList.add('dark');
 fetch('fard.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(Array.isArray(j)&&j.length){DATA.fard=j;j.forEach(x=>all[x.id]=x);if(tab=='fard')render()}}).catch(()=>{});
