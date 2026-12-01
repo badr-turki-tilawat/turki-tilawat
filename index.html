@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f6b4f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="تلاوات التركي">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEj0lEQVR4nO3dwVHcMBSHcZHhTqoJHXDKDDSQCkg5dEADHHKiA1INBXDIwZnNxvjvlWVLeu/p+50JSPbHs9fLbK5uHu8TsORL7wXALuKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjXvRfQzevtR+ZX3r0NepQG2nZ+Dev/cJxWgu+zOIjM7xk7lLB7q5GF+ilRE4m2qzZNqB8arJI4m+mSxeIawiQSYRsWsjgXJhH3zzmslXFidmH5HNdt/+h7HyFeJ4f9Mk4cLXXGX9Qej7XTEeJsuUbKyDnNn5f6evvhq48rR/+NV8cy9p9Uj89C3Cy0SxkHnsjTt3I0P3yssn0Z9c6flzKSizgal+Ho5NVm/UC0LIMsZkwfjmZlkMUiuw/BKKM7o3FQhgUWD02bMsjiIqOTozbKyGEujgZjgzIy2YqDMkyxFUdtlLGJoThqjw3K2MpKHEbei8c5K3HUxtgoYCIOLig2mYijKsoo1j8O7jbM6h9HVYyNPYLHgT06x1H1msLY2InJAalnHIwN45gckGLGwdg4RMw4cIhucfDsy76Ak4NrylECxoGj8EtWS4CPtvW3YvsWb6c8fn5Ln8tK4LvR9a352ni0e46+v5o5595RH9Hi6Cj/rHvpgzggEccxtg4DF8ODOCARByTigEQckIgDEnEcY+vDNxfP0YkDEnEcJn8YuBgbKV4cfR8u5Zx1L2WkXnE4OkBbrW/N18Y9rdWLqQD+2AeSxxpmot1z4EAB43DxhqcL3eIIMHXDCzg5cJSYcXBlOUTMOHCInnFUve1geOzH5IDUOQ6Gh2VMDkjB42B47NE/Dp6GmdU/jtoYHsVMxFF7eNBHGRNxNEAfBazEwZ2HQVbiSFxc7DEURwP0sYmtOBpcXOgjn604En1YYi6ONugjh8U42rxyeb39IJF1FuNIDV/Z0scKo3Ek+jDAbhypbR8k8pnpOFLbJ6ckMmM9jtT8yTqJnDiII/V456VeIo7Ku7p5vO+9hlwdD+v+Ok+Ld/QWo6c4kplfu5wTvLhUR2Ukd3EkM30U8FVG8vj5HIsfjWKcuywmPm5IP3N0uB0tdcZrHCmlu7frguP+7cevGotZVLZCOxzHMSnro0EirrOYuN9AKr0Lmfr4/fy90noCCLKNZCORMFlMQm0mnZ2eTZXsTCRYEycxd5WKBklBIlGzmETeW/r/5GWGcjGR2EGc8/eEdKf3p5f8L54SGaeGmUG3nenvK963h87r6MT9c44G3p9eNs2bMIgj14CJEMc2QyVCHCUGSYQ4yoVPhFcr5b7+fOi9hLqIo0T4LCbEsc0gWUyII9dQWUyI47IBs5gQx5phs5gQx7LBs5gQxxxZnBDHP2QxQxwpkYUwehxksWLcOMjiohHjIItMw/0NKfLxlj0k4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJD+ALe0XLM7dhwmAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>تلاوات الشيخ بدر التركي</title>
 <style>
 :root{--bg:#f6f3ec;--card:#fff;--ink:#1d2a24;--mute:#6b766f;--acc:#0f6b4f;--acc2:#c9a24b;--line:#e4dfd2}
@@ -66,6 +66,29 @@ h2{font-size:18px;margin:18px 0 10px;color:var(--acc)}
 #splash h2{margin:8px 0 0;font-size:28px;color:#fff}
 #splash p{margin:0;opacity:.85}
 #splash .enter{margin-top:18px;background:var(--acc2);color:#143;border:0;border-radius:24px;padding:12px 38px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+
+#full{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}
+body.fullp #full{display:flex}
+body.fullp{overflow:hidden}
+#full .fh{background:linear-gradient(135deg,#0b4f3a,#0f6b4f);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+#full .fh b{flex:1;text-align:center}
+#full .fh button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:18px;cursor:pointer}
+body.fullp #vid{position:fixed;top:56px;inset-inline:0;width:100%;max-width:640px;margin:0 auto;border-radius:0;z-index:31;bottom:auto;opacity:1;box-shadow:none}
+#fbody{margin-top:calc(min(100vw,640px)*9/16 + 6px);padding:14px 18px;overflow:auto;text-align:center}
+#ftitle{font-size:17px;font-weight:700;line-height:1.7}
+#fsub{color:var(--mute);font-size:13px;margin-top:4px}
+.frow{display:flex;justify-content:space-around;margin:18px 0 6px}
+.frow button{background:none;border:0;font-size:22px;color:var(--ink);cursor:pointer;padding:6px 10px;border-radius:10px}
+.frow button.on{color:var(--acc);background:var(--line)}
+.seek{display:flex;align-items:center;gap:10px;direction:ltr;font-size:12px;color:var(--mute)}
+.seek input{flex:1;accent-color:var(--acc)}
+.fbig{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:20px;direction:ltr}
+.fbig button{background:none;border:0;font-size:28px;color:var(--ink);cursor:pointer}
+.fbig #fpp{width:68px;height:68px;border-radius:50%;background:var(--acc);color:#fff;font-size:28px}
+.fold{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.fold .yr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 10px;text-align:center;cursor:pointer;font-size:22px;font-weight:700;color:var(--acc)}
+.fold .yr small{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:6px}
+.back{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -83,6 +106,12 @@ document.getElementById('senter').onclick=go;setTimeout(go,3500)})();
 </header>
 <nav id="nav"></nav>
 <main id="view"></main>
+<div id="full"><div class="fh"><button id="fclose" title="رجوع">▾</button><b>التشغيل</b><button id="fyt" title="فتح في يوتيوب">↗</button></div>
+ <div id="fbody"><div id="ftitle"></div><div id="fsub">الشيخ بدر التركي</div>
+ <div class="frow"><button id="fshare" title="مشاركة">⤴</button><button id="ffav" title="مفضلة">☆</button><button id="frep" title="تكرار">⟳</button><button id="fspd" title="السرعة">1x</button></div>
+ <div class="seek"><span id="ftc">0:00</span><input type="range" id="fseek" min="0" max="1000" value="0"><span id="ftd">0:00</span></div>
+ <div class="fbig"><button id="fnext">⏮</button><button id="fb10" title="١٠ ثوانٍ للخلف">⏪</button><button id="fpp">▶</button><button id="ff10" title="١٠ ثوانٍ للأمام">⏩</button><button id="fprev">⏭</button></div>
+ </div></div>
 <div id="player" class="idle">
  <div id="vid"><div id="yt"></div></div>
  <div class="prog"><i id="pbar"></i></div>
@@ -110,7 +139,7 @@ const views=v=>v>=1e6?(v/1e6).toFixed(1)+' مليون':v>=1e3?Math.round(v/1e3)+
 const clean=t=>t.replace(/#\S+/g,'').replace(/\s*\|\s*/g,' · ').trim();
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function nav(){ $('#nav').innerHTML=tabs.map(([k,n])=>`<button class="${k==tab?'on':''}" data-t="${k}">${n}</button>`).join('');
- $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;q='';render();scrollTo(0,0)}}}
+ $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;q='';fyear=null;render();scrollTo(0,0)}}}
 function row(x,list,i){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}">
  <img loading="lazy" src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" data-play="${x.id}" alt="">
  <div class="meta" data-play="${x.id}"><div class="ttl">${esc(clean(x.t))}</div><div class="info">${fmt(x.d)}${x.h?' · '+x.h:''}${x.v?' · '+views(x.v)+' مشاهدة':''}</div></div>
@@ -121,10 +150,10 @@ function render(){nav();const v=$('#view');let h='';
  if(tab=='home'){h=`<div class="tiles">${[['khutab','الخطب','🕌'],['fard','الفروض',''],['taraweeh','التراويح',''],['mushaf','المصحف المرتل',''],['releases','الإصدارات','']].map(([k,n])=>`<button class="tile" data-go="${k}">${n}</button>`).join('')}</div>`+`<h2>آخر الإضافات</h2>`+DATA.latest.slice(0,5).map(x=>row(x)).join('')+`<h2>أحدث الفروض</h2>`+DATA.fard.slice(0,2).map(x=>row(x)).join('')+`<h2>أحدث الخطب</h2>`+DATA.khutab.slice(0,3).map(x=>row(x)).join('')+`<h2 style="display:none"></h2>`+DATA.latest.slice(0,8).map(x=>row(x)).join('')+`<h2>تلاوات مميزة</h2>`+DATA.top.slice(0,6).map(x=>row(x)).join('')+`<h2>أحدث اللقطات</h2><div class="grid">`+DATA.shorts.slice(0,6).map(sh).join('')+`</div>`;queueSrc=()=>DATA.latest}
  else if(tab=='library'){const r=DATA.library.filter(x=>!q||x.t.includes(q));h=searchBox('ابحث عن سورة أو تلاوة...')+`<div id="res">${listHTML(r.slice(0,80))}</div>`+(r.length>80?`<div class="empty">يظهر أول 80 من ${r.length}، استخدم البحث للتضييق</div>`:'');}
 
- else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات. التاريخ الهجري يظهر حين يذكره عنوان المقطع، وبعضها من جامع النصيان.</div>`+listHTML(DATA.khutab)+`<h2>محاضرات ودروس</h2>`+listHTML(DATA.lectures)}
- else if(tab=='fard'){h=`<h2>الفروض من الحرم المكي</h2><div class="note">صلوات الشيخ بدر التركي في الحرم المكي كما تنشرها قناة وكالة شؤون الأئمة والمؤذنين في يوتيوب. تُحدَّث القائمة تلقائياً.</div>`+listHTML(DATA.fard)}
- else if(tab=='taraweeh'){h=`<h2>التراويح والتهجد</h2>`+listHTML(DATA.taraweeh)}
- else if(tab=='releases'){h=`<h2>الإصدارات</h2>`+listHTML(DATA.releases)}
+ else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات. التاريخ الهجري يظهر حين يذكره عنوان المقطع، وبعضها من جامع النصيان.</div>`+fardHTML('khutab')+`<h2>محاضرات ودروس</h2>`+listHTML(DATA.lectures)}
+ else if(tab=='fard'){h=`<h2>الفروض من الحرم المكي</h2><div class="note">صلوات الشيخ بدر التركي في الحرم المكي كما تنشرها قناة وكالة شؤون الأئمة والمؤذنين في يوتيوب. تُحدَّث القائمة تلقائياً.</div>`+fardHTML()}
+ else if(tab=='taraweeh'){h=`<h2>التراويح والتهجد</h2>`+fardHTML('taraweeh')}
+ else if(tab=='releases'){h=`<h2>الإصدارات</h2>`+fardHTML('releases')}
  else if(tab=='top'){h=`<h2>الأكثر استماعاً</h2>`+listHTML(DATA.top)}
  else if(tab=='shorts'){h=`<h2>أحدث ١٠ لقطات</h2><div class="grid">`+DATA.shorts.slice(0,10).map((x,i)=>sh(x,i+1)).join('')+`</div><h2>لقطات سابقة</h2><div class="grid">`+DATA.shorts.slice(10).map(sh).join('')+`</div>`}
  else if(tab=='mushaf'){h=`<h2>المصحف المرتل</h2><div class="grid">`+DATA.mushaf.map((x,i)=>`<div class="surah ${queue[qi]==x.id?'playing':''}" data-play="${x.id}" data-src="mushaf">${x.t}<small>${i+1} · ${fmt(x.d)}</small></div>`).join('')+`</div><h2>سور كاملة من الحرم</h2>`+listHTML(DATA.complete)}
@@ -135,19 +164,19 @@ function render(){nav();const v=$('#view');let h='';
 function sh(x,n){return `<div class="short" data-play="${x.id}">${n?`<b class="bd">${n}</b>`:''}<img loading="lazy" src="https://i.ytimg.com/vi/${x.id}/hq720.jpg" onerror="this.src='https://i.ytimg.com/vi/${x.id}/hqdefault.jpg'" alt=""><span>${esc(clean(x.t))}</span></div>`}
 let queueSrc=()=>DATA.library;
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]');if(g){tab=g.dataset.go;q='';render();scrollTo(0,0);return}
+ const g=e.target.closest('[data-go]');if(g){tab=g.dataset.go;q='';fyear=null;render();scrollTo(0,0);return}
  const p=e.target.closest('[data-play]');const f=e.target.closest('[data-fav]');const a=e.target.closest('[data-add]');
  if(f){const id=f.dataset.fav;favs=favs.includes(id)?favs.filter(i=>i!=id):[...favs,id];save();render();return}
  if(a){const id=a.dataset.add;const n=Object.keys(lists);const name=prompt('أضف إلى قائمة:\n'+n.join('، '),n[0]);if(name&&lists[name]){if(!lists[name].includes(id))lists[name].push(id);save();toast('تمت الإضافة')}else if(name){lists[name]=[id];save();toast('أُنشئت القائمة وأُضيفت التلاوة')}return}
  if(e.target.id=='mkpl'){const n=$('#newpl').value.trim();if(n&&!lists[n]){lists[n]=[];save();render()}return}
  if(p){const id=p.dataset.play;let src;const parent=p.closest('#view');
   if(tab=='mushaf'&&p.dataset.src)src=DATA.mushaf;else if(tab=='fav')src=favs.map(i=>all[i]).filter(Boolean);else if(tab=='shorts'||p.classList.contains('short'))src=DATA.shorts;else if(tab=='top')src=DATA.top;else if(DATA[tab])src=DATA[tab];else if(tab=='home')src=DATA.latest.slice(0,8);else src=DATA.library.filter(x=>!q||x.t.includes(q));
-  if(!src.find(x=>x.id==id))src=[all[id]];queue=src.map(x=>x.id);qi=queue.indexOf(id);play(id)}});
+  if(!src.find(x=>x.id==id))src=[all[id]];queue=src.map(x=>x.id);qi=queue.indexOf(id);play(id);openFull()}});
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
 
 function setMS(x){if(!('mediaSession' in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:clean(x.t),artist:'الشيخ بدر التركي',album:'تلاوات',artwork:[{src:'https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg',sizes:'320x180',type:'image/jpeg'}]});
 const A=navigator.mediaSession;A.setActionHandler('play',()=>player.playVideo());A.setActionHandler('pause',()=>player.pauseVideo());A.setActionHandler('nexttrack',()=>step(1));A.setActionHandler('previoustrack',()=>step(-1))}
-function play(id){const x=all[id];document.getElementById('player').classList.remove('idle');$('#ptitle').textContent=clean(x.t);$('#pp').textContent='⏸';document.title=clean(x.t);try{setMS(Object.assign({id:id},x))}catch(e){}
+function play(id){setTimeout(()=>document.body.classList.contains('fullp')&&syncFull(),50);const x=all[id];document.getElementById('player').classList.remove('idle');$('#ptitle').textContent=clean(x.t);$('#pp').textContent='⏸';document.title=clean(x.t);try{setMS(Object.assign({id:id},x))}catch(e){}
  if(ready){player.loadVideoById({videoId:id,startSeconds:resume[id]||0})}else{pendingId=id;boot()}
  document.querySelectorAll('.item,.surah').forEach(el=>el.classList.toggle('playing',el.dataset.id==id||el.dataset.play==id))}
 let booted=false;function boot(){if(booted)return;booted=true;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
@@ -158,6 +187,26 @@ $('#pp').onclick=()=>{if(!ready)return;player.getPlayerState()==1?player.pauseVi
 $('#rep').onclick=e=>{repeat=!repeat;e.currentTarget.classList.toggle('on',repeat)};
 $('#pvid').onclick=()=>{const v=$('#vid');v.classList.toggle('show');$('#pvid').textContent=v.classList.contains('show')?'تصغير':'فيديو'};
 $('#share').onclick=()=>{const id=queue[qi];if(!id)return;const u='https://youtu.be/'+id;if(navigator.share)navigator.share({title:$('#ptitle').textContent,url:u});else{navigator.clipboard&&navigator.clipboard.writeText(u);toast('تم نسخ الرابط')}};
+const AR='٠١٢٣٤٥٦٧٨٩';let fyear=null;
+const yearOf=x=>{const m=((x.h||'')+' '+x.t).replace(/[٠-٩]/g,c=>AR.indexOf(c)).match(/1[34]\d\d/);return m?m[0]:'غير مؤرخ'};
+function fardHTML(k){k=k||'fard';const items=DATA[k];const g={};items.forEach(x=>(g[yearOf(x)]=g[yearOf(x)]||[]).push(x));const und=(g['غير مؤرخ']||[]).length;if(und>items.length*0.5)return listHTML(items);const ys=Object.keys(g).sort((a,b)=>(a=='غير مؤرخ')-(b=='غير مؤرخ')||b.localeCompare(a));
+ if(fyear&&g[fyear])return `<button class="back" data-fback="1">→ السنوات</button><h2>${fyear}هـ · ${g[fyear].length} مقطع</h2>`+listHTML(g[fyear]);
+ return `<div class="fold">`+ys.map(y=>`<div class="yr" data-fyear="${y}">${y}هـ<small>${g[y].length} مقطع</small></div>`).join('')+`</div>`}
+document.addEventListener('click',e=>{const y=e.target.closest('[data-fyear]');if(y){fyear=y.dataset.fyear;render();scrollTo(0,0)}if(e.target.closest('[data-fback]')){fyear=null;render()}});
+function openFull(){document.body.classList.add('fullp');syncFull()}
+function syncFull(){const id=queue[qi];if(!id)return;const x=all[id];$('#ftitle').textContent=clean(x.t);$('#ffav').textContent=favs.includes(id)?'★':'☆';$('#frep').classList.toggle('on',repeat)}
+$('#fclose').onclick=()=>document.body.classList.remove('fullp');
+$('#ptitle').onclick=()=>{if(queue[qi])openFull()};
+$('#fyt').onclick=()=>{const id=queue[qi];if(id)window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener')};
+$('#fpp').onclick=()=>$('#pp').click();$('#fnext').onclick=()=>step(-1);$('#fprev').onclick=()=>step(1);
+$('#fb10').onclick=()=>ready&&player.seekTo(Math.max(0,player.getCurrentTime()-10),true);
+$('#ff10').onclick=()=>ready&&player.seekTo(player.getCurrentTime()+10,true);
+$('#fshare').onclick=()=>$('#share').click();
+$('#frep').onclick=()=>{$('#rep').click();syncFull()};
+$('#ffav').onclick=()=>{const id=queue[qi];if(!id)return;favs=favs.includes(id)?favs.filter(i=>i!=id):[...favs,id];save();syncFull()};
+const spds=[1,1.25,1.5,0.75];let si=0;$('#fspd').onclick=()=>{si=(si+1)%spds.length;ready&&player.setPlaybackRate(spds[si]);$('#fspd').textContent=spds[si]+'x'};
+let seeking=false;$('#fseek').oninput=()=>{seeking=true};$('#fseek').onchange=()=>{if(ready)player.seekTo($('#fseek').value/1000*(player.getDuration()||0),true);seeking=false};
+setInterval(()=>{if(!ready||!document.body.classList.contains('fullp'))return;const d=player.getDuration()||0,c=player.getCurrentTime()||0;$('#ftc').textContent=fmt(Math.floor(c))||'0:00';$('#ftd').textContent=fmt(Math.floor(d))||'0:00';if(!seeking&&d)$('#fseek').value=c/d*1000;$('#fpp').textContent=player.getPlayerState()==1?'⏸':'▶'},500);
 setInterval(()=>{if(ready&&player.getCurrentTime){const d=player.getDuration()||1,c=player.getCurrentTime();$('#pbar').style.width=(c/d*100)+'%';if(queue[qi]&&player.getPlayerState()==1){resume[queue[qi]]=Math.floor(c);localStorage.setItem('resume',JSON.stringify(resume))}}},2000);
 $('#mode').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark')?1:'')};
 if(localStorage.getItem('dark'))document.body.classList.add('dark');
