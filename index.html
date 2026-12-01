@@ -104,7 +104,7 @@ document.getElementById('senter').onclick=go;setTimeout(go,3500)})();
 </script>
 <header>
  <div class="top"><div><h1>تلاوات الشيخ بدر التركي</h1><div class="sub">إمام وخطيب المسجد الحرام · استمع وتصفّح وشارك</div></div>
- <span><button class="btn" id="inst" style="display:none">تثبيت التطبيق</button> <button class="btn" id="mode" title="الوضع الليلي">ليلي</button></span></div>
+ <span><a class="btn" id="apk" href="https://github.com/badr-turki-tilawat/turki-tilawat/releases/download/v1.0/1-turki-app.apk" style="display:none">تحميل APK</a> <button class="btn" id="inst" style="display:none">تثبيت التطبيق</button> <button class="btn" id="mode" title="الوضع الليلي">ليلي</button></span></div>
 </header>
 <nav id="nav"></nav>
 <main id="view"></main>
@@ -211,6 +211,7 @@ function audioHTML(cat){const g={};DATA.audio.filter(x=>(x.c||'f')==cat).forEach
 let dip=null;const isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!standalone)$('#inst').style.display=''});
 if(isiOS&&!standalone)$('#inst').style.display='';
+if(/android/i.test(navigator.userAgent)&&!standalone)$('#apk').style.display='';
 $('#inst').onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null;$('#inst').style.display='none'}else{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#000a;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px';d.innerHTML='<div style="background:var(--card);color:var(--ink);border-radius:16px;padding:20px;max-width:340px;line-height:1.9;text-align:center"><b>تثبيت التطبيق على الآيفون</b><br>١. افتح الموقع في Safari<br>٢. اضغط زر المشاركة ⬆️<br>٣. اختر «إضافة إلى الشاشة الرئيسية»<br><button class="btn" style="background:var(--acc);margin-top:10px" id="xx">تم</button></div>';document.body.appendChild(d);d.onclick=()=>d.remove()}};
 window.addEventListener('appinstalled',()=>{$('#inst').style.display='none'});
 const AR='٠١٢٣٤٥٦٧٨٩';let fyear=null;
