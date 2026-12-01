@@ -58,9 +58,25 @@ h2{font-size:18px;margin:18px 0 10px;color:var(--acc)}
 .bar .on{color:var(--acc)}
 .prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:10px;z-index:20;font-size:13px}
+
+#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 30%,#13805f,#083d2d 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;transition:opacity .6s,visibility .6s}
+#splash.out{opacity:0;visibility:hidden}
+#sphoto{width:190px;height:190px;border-radius:50%;border:4px solid var(--acc2);background:#0b4f3a center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:72px;color:var(--acc2);box-shadow:0 10px 40px rgba(0,0,0,.4);animation:pop .9s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+#splash h2{margin:8px 0 0;font-size:28px;color:#fff}
+#splash p{margin:0;opacity:.85}
+#splash .enter{margin-top:18px;background:var(--acc2);color:#143;border:0;border-radius:24px;padding:12px 38px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
+<div id="splash"><div id="sphoto">☪</div><h2>الشيخ بدر التركي</h2><p>إمام وخطيب المسجد الحرام</p><button class="enter" id="senter">ادخل</button></div>
+<script src="photo.js" onerror="void 0"></script>
+<script>
+(function(){var s=document.getElementById('splash');if(sessionStorage.getItem('seen')){s.classList.add('out');return}
+if(window.TURKI_PHOTO){var p=document.getElementById('sphoto');p.style.backgroundImage='url('+window.TURKI_PHOTO+')';p.textContent=''}
+function go(){sessionStorage.setItem('seen','1');s.classList.add('out')}
+document.getElementById('senter').onclick=go;setTimeout(go,3500)})();
+</script>
 <header>
  <div class="top"><div><h1>تلاوات الشيخ بدر التركي</h1><div class="sub">إمام وخطيب المسجد الحرام · استمع وتصفّح وشارك</div></div>
  <button class="btn" id="mode" title="الوضع الليلي">ليلي</button></div>
@@ -128,7 +144,10 @@ document.addEventListener('click',e=>{
   if(tab=='mushaf'&&p.dataset.src)src=DATA.mushaf;else if(tab=='fav')src=favs.map(i=>all[i]).filter(Boolean);else if(tab=='shorts'||p.classList.contains('short'))src=DATA.shorts;else if(tab=='top')src=DATA.top;else if(DATA[tab])src=DATA[tab];else if(tab=='home')src=DATA.latest.slice(0,8);else src=DATA.library.filter(x=>!q||x.t.includes(q));
   if(!src.find(x=>x.id==id))src=[all[id]];queue=src.map(x=>x.id);qi=queue.indexOf(id);play(id)}});
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
-function play(id){const x=all[id];document.getElementById('player').classList.remove('idle');$('#ptitle').textContent=clean(x.t);$('#pp').textContent='⏸';document.title=clean(x.t);
+
+function setMS(x){if(!('mediaSession' in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:clean(x.t),artist:'الشيخ بدر التركي',album:'تلاوات',artwork:[{src:'https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg',sizes:'320x180',type:'image/jpeg'}]});
+const A=navigator.mediaSession;A.setActionHandler('play',()=>player.playVideo());A.setActionHandler('pause',()=>player.pauseVideo());A.setActionHandler('nexttrack',()=>step(1));A.setActionHandler('previoustrack',()=>step(-1))}
+function play(id){const x=all[id];document.getElementById('player').classList.remove('idle');$('#ptitle').textContent=clean(x.t);$('#pp').textContent='⏸';document.title=clean(x.t);try{setMS(Object.assign({id:id},x))}catch(e){}
  if(ready){player.loadVideoById({videoId:id,startSeconds:resume[id]||0})}else{pendingId=id;boot()}
  document.querySelectorAll('.item,.surah').forEach(el=>el.classList.toggle('playing',el.dataset.id==id||el.dataset.play==id))}
 let booted=false;function boot(){if(booted)return;booted=true;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
