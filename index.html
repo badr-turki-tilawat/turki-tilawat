@@ -129,9 +129,10 @@ document.getElementById('senter').onclick=go;setTimeout(go,3500)})();
 </div>
 <script src="data.js"></script>
 <script src="audio.js" onerror="window.AUDIO=[]"></script>
+<script src="audio2.js" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
-const tabs=[['home','الرئيسية'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['about','عن الشيخ']];
+const tabs=[['home','الرئيسية'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['about','عن الشيخ']];
 let tab='home',queue=[],qi=-1,repeat=false,player=null,ready=false,pendingId=null,q='';
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let favs=LS('favs',[]),lists=LS('lists',{'قائمتي':[]}),resume=LS('resume',{});
@@ -155,7 +156,8 @@ function render(){nav();const v=$('#view');let h='';
 
  else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات. التاريخ الهجري يظهر حين يذكره عنوان المقطع، وبعضها من جامع النصيان.</div>`+fardHTML('khutab')+`<h2>محاضرات ودروس</h2>`+listHTML(DATA.lectures)}
  else if(tab=='fard'){h=`<h2>الفروض من الحرم المكي</h2><div class="note">صلوات الشيخ بدر التركي في الحرم المكي كما تنشرها قناة وكالة شؤون الأئمة والمؤذنين في يوتيوب. تُحدَّث القائمة تلقائياً.</div>`+fardHTML()}
- else if(tab=='audio'){h=`<h2>الفروض صوتاً</h2><div class="note">تسجيلات صوتية كاملة لصلوات الشيخ بدر التركي في الحرم المكي. المصدر: Haramain Recordings (haramain.info). تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML()}
+ else if(tab=='audiot'){h=`<h2>التراويح صوتاً</h2><div class="note">ليالي التراويح والتهجد كما نشرها المصدر. المصدر: archive.org (أرشيف الإنترنت). التسجيلات الكاملة طويلة وقد تحتاج وقتاً للبدء.</div>`+audioHTML('t')}
+ else if(tab=='audio'){h=`<h2>الفروض صوتاً</h2><div class="note">تسجيلات صوتية كاملة لصلوات الشيخ بدر التركي في الحرم المكي. المصدر: Haramain Recordings (haramain.info). تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f')}
  else if(tab=='taraweeh'){h=`<h2>التراويح والتهجد</h2>`+fardHTML('taraweeh')}
  else if(tab=='releases'){h=`<h2>الإصدارات</h2>`+fardHTML('releases')}
  else if(tab=='top'){h=`<h2>الأكثر استماعاً</h2>`+listHTML(DATA.top)}
@@ -174,7 +176,7 @@ document.addEventListener('click',e=>{
  if(a){const id=a.dataset.add;const n=Object.keys(lists);const name=prompt('أضف إلى قائمة:\n'+n.join('، '),n[0]);if(name&&lists[name]){if(!lists[name].includes(id))lists[name].push(id);save();toast('تمت الإضافة')}else if(name){lists[name]=[id];save();toast('أُنشئت القائمة وأُضيفت التلاوة')}return}
  if(e.target.id=='mkpl'){const n=$('#newpl').value.trim();if(n&&!lists[n]){lists[n]=[];save();render()}return}
  if(p){const id=p.dataset.play;let src;const parent=p.closest('#view');
-  if(tab=='mushaf'&&p.dataset.src)src=DATA.mushaf;else if(tab=='fav')src=favs.map(i=>all[i]).filter(Boolean);else if(tab=='shorts'||p.classList.contains('short'))src=DATA.shorts;else if(tab=='top')src=DATA.top;else if(tab=='audio')src=DATA.audio;else if(DATA[tab])src=DATA[tab];else if(tab=='home')src=DATA.latest.slice(0,8);else src=DATA.library.filter(x=>!q||x.t.includes(q));
+  if(tab=='mushaf'&&p.dataset.src)src=DATA.mushaf;else if(tab=='fav')src=favs.map(i=>all[i]).filter(Boolean);else if(tab=='shorts'||p.classList.contains('short'))src=DATA.shorts;else if(tab=='top')src=DATA.top;else if(tab=='audio'||tab=='audiot')src=DATA.audio.filter(x=>(x.c||'f')==(tab=='audio'?'f':'t')&&x.m==(all[id]||{}).m);else if(DATA[tab])src=DATA[tab];else if(tab=='home')src=DATA.latest.slice(0,8);else src=DATA.library.filter(x=>!q||x.t.includes(q));
   if(!src.find(x=>x.id==id))src=[all[id]];queue=src.map(x=>x.id);qi=queue.indexOf(id);play(id);openFull()}});
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
 
@@ -187,7 +189,7 @@ const isPl=()=>isA?!AU.paused:(ready&&player.getPlayerState&&player.getPlayerSta
 const doPlay=()=>isA?AU.play():ready&&player.playVideo();const doPause=()=>isA?AU.pause():ready&&player.pauseVideo();
 const seekT=s=>{if(isA)AU.currentTime=Math.max(0,s);else if(ready)player.seekTo(Math.max(0,s),true)};
 AU.onended=()=>{if(repeat){AU.currentTime=0;AU.play()}else step(1)};AU.onplay=AU.onpause=()=>{$('#pp').textContent=AU.paused?'▶':'⏸';$('#fpp').textContent=AU.paused?'▶':'⏸'};
-function setAudioMode(x){isA=!!x.a;document.body.classList.toggle('aud',isA);$('#vid').style.display=isA?'none':'';$('#fsub').textContent=isA?(x.s+' · المصدر: Haramain Recordings'):'الشيخ بدر التركي';
+function setAudioMode(x){isA=!!x.a;document.body.classList.toggle('aud',isA);$('#vid').style.display=isA?'none':'';$('#fsub').textContent=isA?(x.s+' · المصدر: '+(x.src||'Haramain Recordings')):'الشيخ بدر التركي';
  if(window.TURKI_PHOTO)$('#fpic').style.backgroundImage='url('+window.TURKI_PHOTO+')'}
 function play(id){const _x=all[id];setAudioMode(_x);if(isA){try{player&&player.pauseVideo&&player.pauseVideo()}catch(e){}}else AU.pause();setTimeout(()=>document.body.classList.contains('fullp')&&syncFull(),50);const x=all[id];document.getElementById('player').classList.remove('idle');$('#ptitle').textContent=clean(x.t);$('#pp').textContent='⏸';document.title=clean(x.t);try{setMS(Object.assign({id:id},x))}catch(e){}
  if(isA){AU.src=_x.a;AU.playbackRate=spds[si];AU.play().catch(()=>{})}else if(ready){player.loadVideoById({videoId:id,startSeconds:resume[id]||0})}else{pendingId=id;boot()}
@@ -201,10 +203,11 @@ $('#rep').onclick=e=>{repeat=!repeat;e.currentTarget.classList.toggle('on',repea
 $('#pvid').onclick=()=>{const v=$('#vid');v.classList.toggle('show');$('#pvid').textContent=v.classList.contains('show')?'تصغير':'فيديو'};
 $('#share').onclick=()=>{const id=queue[qi];if(!id)return;const u='https://youtu.be/'+id;if(navigator.share)navigator.share({title:$('#ptitle').textContent,url:u});else{navigator.clipboard&&navigator.clipboard.writeText(u);toast('تم نسخ الرابط')}};
 const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-function arow(x){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}"><div class="aic" data-play="${x.id}">♪</div><div class="meta" data-play="${x.id}"><div class="ttl">${esc(x.t)}</div><div class="info">${esc(x.s)} · المصدر: Haramain Recordings</div></div><button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button></div>`}
-function audioHTML(){const g={};DATA.audio.forEach(x=>(g[x.m]=g[x.m]||[]).push(x));const ms=Object.keys(g).sort().reverse();
- if(fyear&&g[fyear])return `<button class="back" data-fback="1">→ الأشهر</button><h2>${MN[+fyear.slice(5)-1]} ${fyear.slice(0,4)} · ${g[fyear].length} تسجيل</h2>`+g[fyear].map(arow).join('');
- return `<div class="fold">`+ms.map(m=>`<div class="yr" data-fyear="${m}">${MN[+m.slice(5)-1]} ${m.slice(0,4)}<small>${g[m].length} تسجيل</small></div>`).join('')+`</div>`}
+function arow(x){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}"><div class="aic" data-play="${x.id}">♪</div><div class="meta" data-play="${x.id}"><div class="ttl">${esc(x.t)}</div><div class="info">${esc(x.s)} · المصدر: ${x.src||'Haramain Recordings'}</div></div><button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button></div>`}
+function lab(m){return m[0]=='h'?'سنة '+m.slice(1)+'هـ':MN[+m.slice(5)-1]+' '+m.slice(0,4)}
+function audioHTML(cat){const g={};DATA.audio.filter(x=>(x.c||'f')==cat).forEach(x=>(g[x.m]=g[x.m]||[]).push(x));const ms=Object.keys(g).sort((a,b)=>((a[0]=='h')-(b[0]=='h'))||b.localeCompare(a));
+ if(fyear&&g[fyear])return `<button class="back" data-fback="1">→ الأشهر</button><h2>${lab(fyear)} · ${g[fyear].length} تسجيل</h2>`+g[fyear].map(arow).join('');
+ return `<div class="fold">`+ms.map(m=>`<div class="yr" data-fyear="${m}">${lab(m)}<small>${g[m].length} تسجيل</small></div>`).join('')+`</div>`}
 let dip=null;const isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!standalone)$('#inst').style.display=''});
 if(isiOS&&!standalone)$('#inst').style.display='';
