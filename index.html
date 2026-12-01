@@ -11,12 +11,13 @@
 <meta name="apple-mobile-web-app-title" content="تلاوات التركي">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <title>تلاوات الشيخ بدر التركي</title>
 <style>
 :root{--bg:#f6f3ec;--card:#fff;--ink:#1d2a24;--mute:#6b766f;--acc:#0f6b4f;--acc2:#c9a24b;--line:#e4dfd2}
 body.dark{--bg:#0f1714;--card:#18231e;--ink:#eef2ee;--mute:#9aaba2;--acc:#3fbf93;--acc2:#d9b45f;--line:#26342d}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;padding-bottom:150px}
 header{background:linear-gradient(135deg,#0b4f3a,#0f6b4f);color:#fff;padding:22px 18px 16px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 h1{margin:0;font-size:22px}
@@ -47,7 +48,7 @@ h2{font-size:18px;margin:18px 0 10px;color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;line-height:1.9}
 .card a{color:var(--acc)}
 .pl{display:flex;gap:8px;margin-bottom:10px}
-#player{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);z-index:9}
+#player{position:fixed;bottom:60px;inset-inline:0;background:var(--card);border-top:1px solid var(--line);z-index:9}
 #vid{width:128px;aspect-ratio:16/9;opacity:.9;background:#000;position:absolute;bottom:100%;inset-inline-start:10px;margin-bottom:6px;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px #0005}
 #vid.show{opacity:1;width:min(560px,calc(100vw - 20px))}
 #player.idle #vid{display:none}
@@ -92,6 +93,41 @@ body.fullp #player{z-index:40;background:transparent;border:0}body.fullp #player
 .fold .yr small{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:6px}
 .fic{display:block;width:34px;height:26px;margin:0 auto 8px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230f6b4f' d='M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E")}
 .back{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;color:var(--ink)}
+nav{display:none}
+#hbtns{display:none}
+body.home{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='0.04'%3E%3Cpath d='M45 6l10 29 29 10-29 10-10 29-10-29-29-10 29-10z'/%3E%3Ccircle cx='45' cy='45' r='8'/%3E%3C/g%3E%3C/svg%3E")}
+body.home header{display:none}
+.hic{position:absolute;top:12px;inset-inline:14px;display:flex;justify-content:space-between;z-index:6}
+.hic button{background:none;border:0;cursor:pointer;padding:8px;color:var(--ink)}
+.hic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hero{text-align:center;margin-top:64px;padding:0 16px}
+.hero .ht{font-family:'Amiri',serif;font-weight:700;font-size:21px;color:#6b6350}
+body.dark .hero .ht{color:#b7ac93}
+.hero .hn{font-family:'Aref Ruqaa',serif;font-size:46px;color:#b78f2e;line-height:1.8;margin-top:2px}
+.hero .hs{color:var(--mute);font-size:13px;margin-top:2px}
+.orn{display:flex;flex-direction:column;gap:24px;align-items:center;margin:38px 0 30px}
+.orn button{position:relative;width:min(330px,80vw);padding:15px 8px 13px;background:linear-gradient(180deg,#108271,#0c6b5d);color:#ecc95f;font-family:'Aref Ruqaa',serif;font-size:25px;border:1.5px solid #caa64a;border-radius:16px;cursor:pointer;box-shadow:inset 0 0 0 3px #0d6e61,inset 0 0 0 5px rgba(202,166,74,.55),0 2px 8px rgba(0,0,0,.12)}
+.orn button::before,.orn button::after{content:'';position:absolute;top:50%;width:9px;height:9px;background:#caa64a;transform:translateY(-50%) rotate(45deg)}
+.orn button::before{inset-inline-start:13px}
+.orn button::after{inset-inline-end:13px}
+.soc{display:flex;gap:40px;justify-content:center;margin-top:6px}
+.roset{position:relative;width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.roset::before,.roset::after{content:'';position:absolute;inset:5px;background:#108271;border:1.5px solid #caa64a;border-radius:12px}
+.roset::after{transform:rotate(45deg)}
+.roset svg{position:relative;z-index:1;width:24px;height:24px;fill:#ecc95f}
+#tabbar{position:fixed;bottom:0;inset-inline:0;height:60px;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:10}
+#tabbar button{flex:1;background:none;border:0;font:inherit;font-size:11px;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px}
+#tabbar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tabbar button.on{color:var(--acc);font-weight:700}
+.mrow{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-bottom:8px;cursor:pointer;font-size:15px}
+.mrow small{color:var(--mute);font-size:12px}
+.qpage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;font-family:'Amiri',serif;font-size:25px;line-height:2.3;text-align:justify}
+.qb{text-align:center;color:var(--acc2);margin-bottom:14px}
+.qn{color:var(--acc2);font-size:0.75em}
+.vtog{display:flex;gap:8px;margin-bottom:12px}
+.vtog button{flex:1;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:10px;padding:9px;font:inherit;font-size:14px;cursor:pointer}
+.vtog button.on{background:var(--acc);color:#fff}
+
 </style>
 </head>
 <body>
@@ -105,7 +141,7 @@ document.getElementById('senter').onclick=go;setTimeout(go,3500)})();
 </script>
 <header>
  <div class="top"><div><h1>تلاوات الشيخ بدر التركي</h1><div class="sub">إمام وخطيب المسجد الحرام · استمع وتصفّح وشارك</div></div>
- <span><a class="btn" id="apk" href="https://github.com/badr-turki-tilawat/turki-tilawat/releases/download/v1.0/1-turki-app.apk" style="display:none">تحميل APK</a> <button class="btn" id="inst" style="display:none">تثبيت التطبيق</button> <button class="btn" id="mode" title="الوضع الليلي">ليلي</button></span></div>
+ <span id="hbtns"><a class="btn" id="apk" href="https://github.com/badr-turki-tilawat/turki-tilawat/releases/download/v1.0/1-turki-app.apk" style="display:none">تحميل APK</a> <button class="btn" id="inst" style="display:none">تثبيت التطبيق</button> <button class="btn" id="mode" title="الوضع الليلي">ليلي</button></span></div>
 </header>
 <nav id="nav"></nav>
 <main id="view"></main>
@@ -128,12 +164,19 @@ document.getElementById('senter').onclick=go;setTimeout(go,3500)})();
   <button class="ic" id="share" title="مشاركة">مشاركة</button>
  </div>
 </div>
+<div id="tabbar">
+ <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
+ <button data-tb="fav"><svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.3 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 4-4 7.2-9 11.7z"/></svg>المفضلة</button>
+ <button data-tb="shorts"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg>تصاميم</button>
+ <button data-tb="read"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>قراءة القرآن</button>
+ <button data-tb="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h5v-5h4v5h5v-9"/></svg>الرئيسية</button>
+</div>
 <script src="data.js"></script>
 <script src="audio.js" onerror="window.AUDIO=[]"></script>
 <script src="audio2.js" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
-const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['about','عن الشيخ']];
+const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد'],['about','عن الشيخ']];
 let tab='home',queue=[],qi=-1,repeat=false,player=null,ready=false,pendingId=null,q='';
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let favs=LS('favs',[]),lists=LS('lists',{'قائمتي':[]}),resume=LS('resume',{});
@@ -151,17 +194,19 @@ function row(x,list,i){const f=favs.includes(x.id);return `<div class="item ${qu
  <button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button><button class="ic" data-add="${x.id}" title="إضافة لقائمة">＋</button></div>`}
 function listHTML(items){return items.length?items.map((x,i)=>row(x)).join(''):'<div class="empty">لا توجد نتائج</div>'}
 function searchBox(ph){return `<input class="search" id="q" placeholder="${ph}" value="${esc(q)}">`}
-function render(){nav();const v=$('#view');let h='';
- if(tab=='home'){const TL=[['fard','الفروض','🕋'],['taraweeh','التراويح','📿'],['mushaf','المصحف المرتل','📖'],['latest','آخر الإضافات','🆕'],['audio','الفروض صوتاً','🎵'],['audiot','التراويح صوتاً','🌙'],['khutab','الخطب','🕌'],['extra','منوعات','✨'],['library','التلاوات','🎧'],['releases','الإصدارات','💿'],['top','الأكثر استماعاً','⭐'],['shorts','اللقطات','🎬'],['fav','المفضلة','❤️'],['about','عن الشيخ','👤']];h=`<div class="tiles">`+TL.map(([k,n,i])=>`<button class="tile" data-go="${k}"><span class="tic">${i}</span>${n}</button>`).join('')+`</div>`;queueSrc=()=>DATA.latest}
+function render(){nav();const v=$('#view');let h='';document.body.classList.toggle('home',tab=='home');document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tb==tab));
+ if(tab=='home'){h=`<div class="hic"><button id="hsearch" title="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></button><button id="hmenu" title="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div class="hero"><div class="ht">تلاوات فضيلة الشيخ</div><div class="hn">بدر بن محمد التركي</div><div class="hs">إمام وخطيب المسجد الحرام</div></div><div class="orn"><button data-go="fard">تلاوات الفروض</button><button data-go="taraweeh">تلاوات التراويح</button><button data-go="mushaf">المصحف</button><button data-go="latest">آخر الإضافات</button></div><div class="soc"><a class="roset" href="https://t.me/b_m_turki" target="_blank" rel="noopener" title="تيليجرام"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></a><a class="roset" href="https://x.com/B_m_turki" target="_blank" rel="noopener" title="إكس"><svg viewBox="0 0 24 24"><path d="M17.7 3H21l-7.2 8.3L22.2 21h-6.6l-5.2-6.2L4.5 21H1.2l7.7-8.9L1.5 3h6.8l4.7 5.7L17.7 3zm-1.2 16h1.9L6.6 4.9H4.6L16.5 19z"/></svg></a><a class="roset" href="https://www.youtube.com/@B_m_turki" target="_blank" rel="noopener" title="يوتيوب"><svg viewBox="0 0 24 24"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1-1.7-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4c-1 .3-1.7 1-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1 1.7 2 2 1.8.4 8.5.4 8.5.4s6.7 0 8.5-.4c1-.3 1.7-1 2-2 .5-1.8.5-5.6.5-5.6zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg></a></div>`;queueSrc=()=>DATA.latest}
  else if(tab=='latest'){h=`<h2>آخر الإضافات</h2>`+listHTML(DATA.latest);queueSrc=()=>DATA.latest}
  else if(tab=='extra'){const ks=DATA.extra.filter(x=>/خسوف|كسوف/.test(x.t));const lc=DATA.extra.filter(x=>!/خسوف|كسوف/.test(x.t));h=`<h2>الخسوف</h2><div class="note">صلاة الخسوف وخطبتها من المسجد الحرام، 15 ربيع الأول 1447هـ.</div>`+(ks.length?listHTML(ks):'<div class="empty">لا توجد مقاطع</div>')+`<h2>الندوات والمحاضرات</h2><div class="note">ندوات ومحاضرات ودروس خارج الحرم.</div>`+(lc.length?listHTML(lc):'<div class="empty">لا توجد مقاطع</div>')}
+ else if(tab=='read'){if(qsurah){h=`<button class="back" data-rback="1">→ السور</button><h2>${esc(DATA.mushaf[qsurah-1].t)}</h2><div class="qpage" id="qpg"><div class="empty">جارٍ تحميل السورة...</div></div>`;setTimeout(()=>loadSurah(qsurah),0)}else{h=`<h2>قراءة القرآن الكريم</h2><div class="grid">`+DATA.mushaf.map((x,i)=>`<div class="surah" data-surah="${i+1}">${esc(x.t)}<small>${i+1}</small></div>`).join('')+`</div>`}}
+ else if(tab=='more'){const R=[['audio','الفروض صوتاً','تسجيلات كاملة تعمل في الخلفية'],['audiot','التراويح صوتاً','ليالي كاملة تعمل في الخلفية'],['khutab','الخطب',''],['extra','النوادر والمنوعات','الخسوف · الندوات · المحاضرات'],['library','مكتبة التلاوات','بحث في كل التلاوات'],['releases','الإصدارات',''],['top','الأكثر استماعاً',''],['shorts','اللقطات',''],['about','السيرة الذاتية','عن الشيخ']];h=`<h2>المزيد</h2>`+R.map(([k,n,x])=>`<div class="mrow" data-go="${k}"><span>${n}${x?` <small>· ${x}</small>`:''}</span><span>‹</span></div>`).join('')+`<h2>التطبيق</h2><div class="mrow" id="minst"><span>تثبيت التطبيق</span><span>‹</span></div><div class="mrow" id="mapk"><span>تحميل تطبيق أندرويد (APK)</span><span>‹</span></div><div class="mrow" id="mmode"><span>الوضع الليلي</span><span>‹</span></div>`}
  else if(tab=='library'){const r=DATA.library.filter(x=>!q||x.t.includes(q));h=searchBox('ابحث عن سورة أو تلاوة...')+`<div id="res">${listHTML(r.slice(0,80))}</div>`+(r.length>80?`<div class="empty">يظهر أول 80 من ${r.length}، استخدم البحث للتضييق</div>`:'');}
 
  else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات. التاريخ الهجري يظهر حين يذكره عنوان المقطع، وبعضها من جامع النصيان.</div>`+fardHTML('khutab')}
- else if(tab=='fard'){h=`<h2>الفروض من الحرم المكي</h2><div class="note">صلوات الشيخ بدر التركي في الحرم المكي كما تنشرها قناة وكالة شؤون الأئمة والمؤذنين في يوتيوب. تُحدَّث القائمة تلقائياً. للتشغيل في الخلفية وشاشة القفل استخدم تبويب «الفروض صوتاً».</div>`+fardHTML()}
+ else if(tab=='fard'){h=`<h2>تلاوات الفروض</h2>`+vtog()+(fmode=='a'?`<div class="note">تسجيلات صوتية كاملة من الحرم المكي، تعمل في الخلفية وعلى شاشة القفل. المصدر: Haramain Recordings وأرشيف الإنترنت.</div>`+audioHTML('f'):`<div class="note">مقاطع فيديو من قناة وكالة شؤون الأئمة والمؤذنين في يوتيوب، تُحدَّث تلقائياً. الفيديو لا يعمل في الخلفية، استخدم «تسجيلات صوتية» للخلفية.</div>`+fardHTML())}
  else if(tab=='audiot'){h=`<h2>التراويح صوتاً</h2><div class="note">ليالي التراويح والتهجد كما نشرها المصدر. المصدر: archive.org (أرشيف الإنترنت). التسجيلات الكاملة طويلة وقد تحتاج وقتاً للبدء.</div>`+audioHTML('t')}
  else if(tab=='audio'){h=`<h2>الفروض صوتاً</h2><div class="note">تسجيلات صوتية كاملة لصلوات الشيخ بدر التركي في الحرم المكي. المصدر: Haramain Recordings (haramain.info). تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f')}
- else if(tab=='taraweeh'){h=`<h2>التراويح والتهجد</h2><div class="note">مقاطع فيديو من يوتيوب. للتشغيل في الخلفية وشاشة القفل استخدم تبويب «التراويح صوتاً».</div>`+fardHTML('taraweeh')}
+ else if(tab=='taraweeh'){h=`<h2>تلاوات التراويح</h2>`+vtog()+(fmode=='a'?`<div class="note">ليالي التراويح والتهجد صوتاً من الحرم المكي، تعمل في الخلفية. المصدر: أرشيف الإنترنت (archive.org).</div>`+audioHTML('t'):`<div class="note">مقاطع فيديو من يوتيوب. استخدم «تسجيلات صوتية» للتشغيل في الخلفية.</div>`+fardHTML('taraweeh'))}
  else if(tab=='releases'){h=`<h2>الإصدارات</h2>`+fardHTML('releases')}
  else if(tab=='top'){h=`<h2>الأكثر استماعاً</h2>`+listHTML(DATA.top)}
  else if(tab=='shorts'){h=`<h2>أحدث ١٠ لقطات</h2><div class="grid">`+DATA.shorts.slice(0,10).map((x,i)=>sh(x,i+1)).join('')+`</div><h2>لقطات سابقة</h2><div class="grid">`+DATA.shorts.slice(10).map(sh).join('')+`</div>`}
@@ -172,8 +217,17 @@ function render(){nav();const v=$('#view');let h='';
  v.innerHTML=h;const qi_=$('#q');if(qi_)qi_.oninput=e=>{q=e.target.value;const r=DATA.library.filter(x=>!q||x.t.includes(q));$('#res').innerHTML=listHTML(r.slice(0,80))}}
 function sh(x,n){return `<div class="short" data-play="${x.id}">${n?`<b class="bd">${n}</b>`:''}<img loading="lazy" src="https://i.ytimg.com/vi/${x.id}/hq720.jpg" onerror="this.src='https://i.ytimg.com/vi/${x.id}/hqdefault.jpg'" alt=""><span>${esc(clean(x.t))}</span></div>`}
 let queueSrc=()=>DATA.library;
+let fmode=LS('fmode','a'),qsurah=null;const QCACHE={};
+function vtog(){return `<div class="vtog"><button class="${fmode=='a'?'on':''}" data-fm="a">تسجيلات صوتية</button><button class="${fmode=='v'?'on':''}" data-fm="v">مقاطع فيديو</button></div>`}
+function loadSurah(n){const pg=document.getElementById('qpg');if(!pg)return;if(QCACHE[n]){pg.innerHTML=QCACHE[n];return}fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani').then(r=>r.json()).then(j=>{const ay=j.data.ayahs;let t=(n!=1&&n!=9)?'<div class="qb">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':'';t+=ay.map((a,i)=>{let x=a.text;if(i==0&&n!=1)x=x.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/,'');return x+' <span class="qn">﴿'+a.numberInSurah+'﴾</span>'}).join(' ');QCACHE[n]=t;const p2=document.getElementById('qpg');if(p2)p2.innerHTML=t}).catch(()=>{const p3=document.getElementById('qpg');if(p3)p3.innerHTML='<div class="empty">تعذّر تحميل النص. <a href="https://quran.com/'+n+'" target="_blank" rel="noopener">اقرأها على quran.com</a></div>'})}
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]');if(g){tab=g.dataset.go;q='';fyear=null;render();scrollTo(0,0);return}
+ const g=e.target.closest('[data-go]');if(g){tab=g.dataset.go;q='';fyear=null;qsurah=null;render();scrollTo(0,0);return}
+ const fm=e.target.closest('[data-fm]');if(fm){fmode=fm.dataset.fm;localStorage.setItem('fmode',JSON.stringify(fmode));fyear=null;render();return}
+ const sr=e.target.closest('[data-surah]');if(sr){qsurah=+sr.dataset.surah;render();scrollTo(0,0);return}
+ if(e.target.closest('[data-rback]')){qsurah=null;render();return}
+ if(e.target.closest('#minst')){if(dip||isiOS)$('#inst').click();else toast('من الهاتف: قائمة المتصفح ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');return}
+ if(e.target.closest('#mapk')){window.open('https://github.com/badr-turki-tilawat/turki-tilawat/releases/download/v1.0/1-turki-app.apk','_blank','noopener');return}
+ if(e.target.closest('#mmode')){$('#mode').click();return}
  const p=e.target.closest('[data-play]');const f=e.target.closest('[data-fav]');const a=e.target.closest('[data-add]');
  if(f){const id=f.dataset.fav;favs=favs.includes(id)?favs.filter(i=>i!=id):[...favs,id];save();render();return}
  if(a){const id=a.dataset.add;const n=Object.keys(lists);const name=prompt('أضف إلى قائمة:\n'+n.join('، '),n[0]);if(name&&lists[name]){if(!lists[name].includes(id))lists[name].push(id);save();toast('تمت الإضافة')}else if(name){lists[name]=[id];save();toast('أُنشئت القائمة وأُضيفت التلاوة')}return}
@@ -224,7 +278,7 @@ function fardHTML(k){k=k||'fard';const items=DATA[k];const g={};items.forEach(x=
  return `<div class="fold">`+ys.map(y=>`<div class="yr" data-fyear="${y}"><span class="fic"></span>${y}هـ<small>(${g[y].length}) التلاوات</small></div>`).join('')+`</div>`}
 document.addEventListener('click',e=>{const y=e.target.closest('[data-fyear]');if(y){fyear=y.dataset.fyear;render();scrollTo(0,0)}if(e.target.closest('[data-fback]')){fyear=null;render()}});
 function openFull(){document.body.classList.add('fullp');syncFull()}
-function syncFull(){const id=queue[qi];if(!id)return;const x=all[id];$('#ftitle').textContent=clean(x.t);$('#ffav').textContent=favs.includes(id)?'★':'☆';$('#frep').classList.toggle('on',repeat);const sn={home:'الرئيسية',latest:'آخر الإضافات',library:'التلاوات',khutab:'الخطب',fard:'الفروض',audio:'الفروض',audiot:'التراويح',taraweeh:'التراويح',releases:'الإصدارات',top:'الأكثر استماعاً',extra:'منوعات',shorts:'اللقطات',mushaf:'المصحف المرتل',fav:'المفضلة'}[tab]||'تلاوات';const yv=isA?lab(x.m||''):yearOf(x);const yr=isA?yv:(yv=='غير مؤرخ'?yv:yv+'هـ');$('#fhead').textContent=yr;$('#fsub').textContent=sn+' ‹ '+yr+(isA?' · المصدر: '+(x.src||'Haramain Recordings'):' · الشيخ بدر التركي');$('#fyt').style.display=isA?'none':''}
+function syncFull(){const id=queue[qi];if(!id)return;const x=all[id];$('#ftitle').textContent=clean(x.t);$('#ffav').textContent=favs.includes(id)?'★':'☆';$('#frep').classList.toggle('on',repeat);const sn={home:'الرئيسية',latest:'آخر الإضافات',library:'التلاوات',khutab:'الخطب',fard:'الفروض',audio:'الفروض',audiot:'التراويح',taraweeh:'التراويح',releases:'الإصدارات',top:'الأكثر استماعاً',extra:'منوعات',shorts:'اللقطات',mushaf:'المصحف المرتل',fav:'المفضلة',read:'قراءة القرآن',more:'المزيد'}[tab]||'تلاوات';const yv=isA?lab(x.m||''):yearOf(x);const yr=isA?yv:(yv=='غير مؤرخ'?yv:yv+'هـ');$('#fhead').textContent=yr;$('#fsub').textContent=sn+' ‹ '+yr+(isA?' · المصدر: '+(x.src||'Haramain Recordings'):' · الشيخ بدر التركي');$('#fyt').style.display=isA?'none':''}
 $('#fclose').onclick=()=>document.body.classList.remove('fullp');
 $('#ptitle').onclick=()=>{if(queue[qi])openFull()};
 $('#fyt').onclick=()=>{const id=queue[qi];if(id)window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener')};
@@ -243,6 +297,8 @@ setInterval(()=>{if(isA){const d=AU.duration||1;$('#pbar').style.width=(AU.curre
 $('#mode').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark')?1:'')};
 if(localStorage.getItem('dark'))document.body.classList.add('dark');
 fetch('fard.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(Array.isArray(j)&&j.length){DATA.fard=j;j.forEach(x=>all[x.id]=x);if(tab=='fard')render()}}).catch(()=>{});
+document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>{tab=b.dataset.tb;q='';fyear=null;qsurah=null;render();scrollTo(0,0)});
+document.addEventListener('click',e=>{if(e.target.closest('#hsearch')){tab='library';render();scrollTo(0,0)}if(e.target.closest('#hmenu')){tab='more';render();scrollTo(0,0)}});
 if(location.hash&&tabs.some(t=>t[0]==location.hash.slice(1)))tab=location.hash.slice(1);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();
 </script>
