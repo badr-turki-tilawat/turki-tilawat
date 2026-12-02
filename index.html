@@ -142,6 +142,16 @@ body.dark .hero .ht{color:#b7ac93}
 .vtog button{flex:1;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:10px;padding:9px;font:inherit;font-size:14px;cursor:pointer}
 .vtog button.on{background:var(--acc);color:#fff}
 
+
+#reels{position:fixed;inset:0;z-index:300;background:#000;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rs{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rs img.th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.rs iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rs .cap{position:absolute;left:0;right:64px;bottom:calc(18px + env(safe-area-inset-bottom));padding:0 14px;color:#fff;font-size:14px;line-height:1.7;text-shadow:0 1px 4px #000;z-index:3;pointer-events:none}
+.rs .act{position:absolute;left:10px;bottom:calc(60px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;z-index:4}
+.rs .act button{width:48px;height:48px;border-radius:50%;border:0;background:#0009;color:#fff;font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.rs .act button b{font-size:20px;line-height:1}
+#rclose{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:310;width:40px;height:40px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:20px}
 </style>
 </head>
 <body>
@@ -249,6 +259,24 @@ document.addEventListener('click',e=>{
  if(p){const id=p.dataset.play;let src;const parent=p.closest('#view');
   if(tab=='mushaf'&&p.dataset.src)src=DATA.mushaf;else if(tab=='fav')src=favs.map(i=>all[i]).filter(Boolean);else if(tab=='shorts'||p.classList.contains('short'))src=DATA.shorts;else if(tab=='top')src=DATA.top;else if(tab=='audio'||tab=='audiot')src=DATA.audio.filter(x=>(x.c||'f')==(tab=='audio'?'f':'t')&&x.m==(all[id]||{}).m);else if(DATA[tab])src=DATA[tab];else if(tab=='home')src=DATA.latest.slice(0,8);else src=DATA.library.filter(x=>!q||x.t.includes(q));
   if(!src.find(x=>x.id==id))src=[all[id]];queue=src.map(x=>x.id);qi=queue.indexOf(id);play(id);openFull()}});
+
+(function(){let ro=null;
+function closeR(){const r=document.getElementById('reels');if(r)r.remove();const c=document.getElementById('rclose');if(c)c.remove();if(ro)ro.disconnect();document.body.style.overflow=''}
+function openR(id){try{doPause()}catch(e){}closeR();const L=DATA.shorts;let st=Math.max(0,L.findIndex(x=>x.id==id));
+ const r=document.createElement('div');r.id='reels';
+ r.innerHTML=L.map((x,i)=>`<section class="rs" data-i="${i}" data-id="${x.id}"><img class="th" src="https://i.ytimg.com/vi/${x.id}/hq720.jpg" onerror="this.src='https://i.ytimg.com/vi/${x.id}/hqdefault.jpg'" alt=""><div class="cap">${esc(clean(x.t))}</div><div class="act"><button data-rdl="${x.id}"><b>⬇</b>حفظ</button><button data-rsh="${x.id}"><b>⤴</b>مشاركة</button><button data-rfav="${x.id}"><b>${favs.includes(x.id)?'★':'☆'}</b>مفضلة</button></div></section>`).join('');
+ const c=document.createElement('button');c.id='rclose';c.textContent='✕';c.onclick=closeR;
+ document.body.appendChild(r);document.body.appendChild(c);document.body.style.overflow='hidden';
+ const act=sec=>{r.querySelectorAll('iframe').forEach(f=>f.remove());if(!sec)return;const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture';f.setAttribute('allowfullscreen','');f.setAttribute('playsinline','');const v=sec.dataset.id;f.src=`https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&loop=1&playlist=${v}&rel=0&modestbranding=1&controls=1`;sec.insertBefore(f,sec.querySelector('.cap'))};
+ ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>0.7){clearTimeout(r._t);r._t=setTimeout(()=>act(e.target),250)}})},{root:r,threshold:[0.7]});
+ r.querySelectorAll('.rs').forEach(x=>ro.observe(x));
+ r.scrollTop=st*innerHeight;setTimeout(()=>{r.scrollTop=st*r.clientHeight;act(r.children[st])},60);
+ r.addEventListener('click',e=>{const d=e.target.closest('[data-rdl]'),sh=e.target.closest('[data-rsh]'),fv=e.target.closest('[data-rfav]');
+  if(d){window.open('https://www.youtube.com/shorts/'+d.dataset.rdl,'_blank','noopener');toast('افتح الزر ⬇ في يوتيوب للحفظ')}
+  if(sh){const u='https://www.youtube.com/shorts/'+sh.dataset.rsh;if(navigator.share)navigator.share({url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);toast('تم نسخ الرابط')}}
+  if(fv){const id=fv.dataset.rfav;favs=favs.includes(id)?favs.filter(i=>i!=id):[...favs,id];save();fv.querySelector('b').textContent=favs.includes(id)?'★':'☆'}})}
+document.addEventListener('click',e=>{const p=e.target.closest('.short[data-play]');if(p&&tab=='shorts'){e.stopImmediatePropagation();e.preventDefault();openR(p.dataset.play)}},true);
+window.addEventListener('popstate',closeR)})();
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
 
 function setMS(x){if(!('mediaSession' in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:clean(x.t),artist:'الشيخ بدر التركي',album:'تلاوات',artwork:x.a?(window.TURKI_PHOTO?[{src:window.TURKI_PHOTO,sizes:'512x512',type:'image/jpeg'}]:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]):[{src:'https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg',sizes:'320x180',type:'image/jpeg'}]});
