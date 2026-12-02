@@ -333,6 +333,7 @@ setInterval(()=>{if(isA){const d=AU.duration||1;$('#pbar').style.width=(AU.curre
 $('#mode').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark')?1:'')};
 if(localStorage.getItem('dark'))document.body.classList.add('dark');
 fetch('fard.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(Array.isArray(j)&&j.length){DATA.fard=j;j.forEach(x=>all[x.id]=x);if(tab=='fard')render()}}).catch(()=>{});
+fetch('taraweeh.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(Array.isArray(j)&&j.length){DATA.taraweeh=j;j.forEach(x=>all[x.id]=x);if(tab=='taraweeh')render()}}).catch(()=>{});
 document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>{tab=b.dataset.tb;q='';fyear=null;qsurah=null;render();scrollTo(0,0)});
 document.addEventListener('click',e=>{if(e.target.closest('#hsearch')){tab='library';render();scrollTo(0,0)}if(e.target.closest('#hmenu')){tab='more';render();scrollTo(0,0)}});
 if(location.hash&&tabs.some(t=>t[0]==location.hash.slice(1)))tab=location.hash.slice(1);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
