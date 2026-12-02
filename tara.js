@@ -16,7 +16,7 @@ var HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:
 function hparts(k,add){var d=new Date(Date.UTC(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8))+(add||0)*864e5),P={};HF.formatToParts(d).forEach(function(p){P[p.type]=+p.value});return P}
 function classifyAudio(x){
  var t=x.t||'';var y=0,n=0,k=x.k;
- if(k){var h=hparts(k,0);y=h.year;var h2=hparts(k,1);if(h2.month==9){n=h2.day;y=h2.year}}
+ if(k){var h=hparts(k,0);y=h.year;if(h.month==9)n=h.day}
  else{var m=(x.m||'').match(/^h(\d{4})/);y=m?+m[1]:0;var q=dg(t).match(/ليلة\s*(\d{1,2})/);n=q?+q[1]:0;var y2=dg(t).match(/(14\d\d)/);if(y2)y=+y2[1]}
  var cat='full';
  if(/قنوت|دعاء|أدعية/.test(t))cat='dua';else if(/^سورة/.test(t))cat='surah';
@@ -38,7 +38,7 @@ function build(){
  var all2=aud.map(classifyAudio).concat(vc).filter(function(e){return e.y});
  var best={};var out=[];
  all2.forEach(function(e){
-  if(e.cat=='full'&&e.n>0){
+  if(e.cat=='full'&&(e.n>0||(!e.x.k&&e.kind=='a')||(e.kind=='v'&&!e.n))){
    var k=e.y+'|'+e.n,cur=best[k];
    var sc=function(z){return z.kind=='a'?(String(z.x.id).indexOf('tg')==0?3:2):1};
    if(!cur||sc(e)>sc(cur)||(sc(e)==sc(cur)&&e.d>cur.d))best[k]=e}
