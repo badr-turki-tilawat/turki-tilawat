@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f6b4f">
@@ -18,7 +18,7 @@
 body.dark{--bg:#0f1714;--card:#18231e;--ink:#eef2ee;--mute:#9aaba2;--acc:#3fbf93;--acc2:#d9b45f;--line:#26342d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;padding-bottom:150px}
-header{background:linear-gradient(135deg,#0b4f3a,#0f6b4f);color:#fff;padding:22px 18px 16px}
+header{background:linear-gradient(135deg,#0b4f3a,#0f6b4f);color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) 18px 16px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 h1{margin:0;font-size:22px}
 .sub{opacity:.85;font-size:14px;margin-top:4px}
@@ -237,7 +237,7 @@ function render(){nav();const v=$('#view');let h='';document.body.classList.togg
  else if(tab=='more'){const R=[['audio','الفروض صوتاً','تسجيلات كاملة تعمل في الخلفية'],['audiot','التراويح صوتاً','ليالي كاملة تعمل في الخلفية'],['khutab','الخطب',''],['extra','النوادر والمنوعات','الخسوف · الندوات · المحاضرات'],['library','مكتبة التلاوات','بحث في كل التلاوات'],['releases','الإصدارات',''],['top','الأكثر استماعاً',''],['shorts','اللقطات',''],['about','السيرة الذاتية','عن الشيخ']];h=`<h2>المزيد</h2>`+R.map(([k,n,x])=>`<div class="mrow" data-go="${k}"><span>${n}${x?` <small>· ${x}</small>`:''}</span><span>‹</span></div>`).join('')+`<h2>التطبيق</h2><div class="mrow" id="minst"><span>تثبيت التطبيق</span><span>‹</span></div><div class="mrow" id="mapk"><span>تحميل تطبيق أندرويد (APK)</span><span>‹</span></div><div class="mrow" id="mmode"><span>الوضع الليلي</span><span>‹</span></div>`}
  else if(tab=='library'){const r=DATA.library.filter(x=>!q||x.t.includes(q));h=searchBox('ابحث عن سورة أو تلاوة...')+`<div id="res">${listHTML(r.slice(0,80))}</div>`+(r.length>80?`<div class="empty">يظهر أول 80 من ${r.length}، استخدم البحث للتضييق</div>`:'');}
 
- else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات. التاريخ الهجري يظهر حين يذكره عنوان المقطع، وبعضها من جامع النصيان.</div>`+fardHTML('khutab')}
+ else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات. التاريخ الهجري يظهر حين يذكره عنوان المقطع، وبعضها من جامع النصيان.</div>`+(fyear?'':khAudio())+fardHTML('khutab')}
  else if(tab=='fard'){h=`<h2>تلاوات الفروض</h2>`+vtog()+(fmode=='a'?`<div class="note">تسجيلات صوتية كاملة من الحرم المكي، تعمل في الخلفية وعلى شاشة القفل. المصدر: Haramain Recordings وأرشيف الإنترنت.</div>`+audioHTML('f'):`<div class="note">مقاطع فيديو من قناة وكالة شؤون الأئمة والمؤذنين في يوتيوب، تُحدَّث تلقائياً. الفيديو لا يعمل في الخلفية، استخدم «تسجيلات صوتية» للخلفية.</div>`+fardHTML())}
  else if(tab=='audiot'){h=`<h2>التراويح صوتاً</h2><div class="note">ليالي التراويح والتهجد كما نشرها المصدر. المصدر: archive.org (أرشيف الإنترنت). التسجيلات الكاملة طويلة وقد تحتاج وقتاً للبدء.</div>`+audioHTML('t')}
  else if(tab=='audio'){h=`<h2>الفروض صوتاً</h2><div class="note">تسجيلات صوتية كاملة لصلوات الشيخ بدر التركي في الحرم المكي. المصدر: Haramain Recordings (haramain.info). تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f')}
@@ -343,6 +343,7 @@ function hdate(x){
 DATA.audio.forEach(x=>{const h=hdate(x);if(h){if(h.txt){x.th=x.t.split(' · ')[0]+' · '+h.txt;x.g=x.t.split(' · ').slice(1).join(' · ')}HLAB[h.key]=h.mn+' '+h.y+' هـ'}});
 function arow(x){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}"><div class="aic" data-play="${x.id}">♪</div><div class="meta" data-play="${x.id}"><div class="ttl">${esc(x.th||x.t)}</div><div class="info">${esc(x.s)}${x.g?' · '+x.g:''} · المصدر: ${x.src||'Haramain Recordings'}</div></div><button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button></div>`}
 function lab(m){if(HLAB[m])return HLAB[m];if(m[0]=='h')return 'سنة '+m.slice(1)+' هـ';return MN[+m.slice(5)-1]+' '+m.slice(0,4)}
+function khAudio(){const it=(DATA.audio||[]).filter(x=>x.c=='k');if(!it.length)return '';return `<h3 class="mh">خطب صوتية · ${it.length} (تعمل في الخلفية)</h3>`+it.map(arow).join('')}
 function audioHTML(cat){let r='';try{r=audioHTML0(cat)}catch(e){r=''}if(cat=='t'){const v=(DATA.taraweeh||[]).length;if(!/class="yr"|class="item/.test(r)&&v)return `<div class="note">لا تتوفر تسجيلات صوتية منفصلة هنا، هذه مقاطع الفيديو.</div>`+fardHTML('taraweeh');if(v&&fyear){const nn=(DATA.taraweeh||[]).filter(x=>yearOf(x)==fyear&&/ليلة|ليالي/.test(x.t));if(nn.length)r+=`<h3 class="mh">ليالي القناة (يوتيوب، لا تعمل في الخلفية) · ${nn.length}</h3>`+taraweehPage(nn)}if(v&&!fyear)r+=`<div class="note" style="margin-top:12px">ليالٍ أكثر متوفرة في المقاطع المرئية. <button class="btn" style="background:var(--acc)" data-fm="v">عرض مقاطع الفيديو</button></div>`}return r}
 function audioHTML0(cat){const items=DATA.audio.filter(x=>(x.c||'f')==cat);const ys={};items.forEach(x=>{const h=hdate(x);const y=h?String(h.y):(((x.m||'')[0]=='h')?x.m.slice(1):'غير مؤرخ');(ys[y]=ys[y]||[]).push(x)});
  const ykeys=Object.keys(ys).sort((a,b)=>(a=='غير مؤرخ')-(b=='غير مؤرخ')||b.localeCompare(a));
@@ -440,5 +441,10 @@ document.addEventListener('click',hit,true);
 document.addEventListener('touchend',hit,true);
 })();
 </script>
+<style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}</style>
+<script>['gesturestart','gesturechange','gestureend'].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});
+var _lt=0;document.addEventListener('touchend',function(ev){var n=Date.now();if(n-_lt<350)ev.preventDefault();_lt=n},{passive:false});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-fyear]')){try{history.pushState({y:1},'')}catch(x){}}},true);
+window.addEventListener('popstate',function(){if(typeof fyear!=='undefined'&&fyear&&!(history.state&&history.state.y)&&!document.body.classList.contains('fullp')){fyear=null;render()}});</script>
 </body>
 </html>
