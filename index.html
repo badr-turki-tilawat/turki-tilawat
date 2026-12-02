@@ -209,6 +209,7 @@ setTimeout(go,3000)})();
 <script src="audio2.js" onerror="void 0"></script>
 <script src="audio3.js" onerror="void 0"></script>
 <script src="audio4.js" onerror="void 0"></script>
+<script src="tara.js?v=34" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد'],['about','عن الشيخ']];
@@ -239,7 +240,7 @@ function render(){nav();const v=$('#view');let h='';document.body.classList.togg
 
  else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات. التاريخ الهجري يظهر حين يذكره عنوان المقطع، وبعضها من جامع النصيان.</div>`+(fyear?'':khAudio())+fardHTML('khutab')}
  else if(tab=='fard'){h=`<h2>تلاوات الفروض</h2>`+vtog()+(fmode=='a'?`<div class="note">تسجيلات صوتية كاملة من الحرم المكي، تعمل في الخلفية وعلى شاشة القفل. المصدر: Haramain Recordings وأرشيف الإنترنت.</div>`+audioHTML('f'):`<div class="note">مقاطع فيديو من قناة وكالة شؤون الأئمة والمؤذنين في يوتيوب، تُحدَّث تلقائياً. الفيديو لا يعمل في الخلفية، استخدم «تسجيلات صوتية» للخلفية.</div>`+fardHTML())}
- else if(tab=='audiot'){h=`<h2>التراويح صوتاً</h2><div class="note">ليالي التراويح والتهجد كما نشرها المصدر. المصدر: archive.org (أرشيف الإنترنت). التسجيلات الكاملة طويلة وقد تحتاج وقتاً للبدء.</div>`+audioHTML('t')}
+ else if(tab=='audiot'||tab=='taraweeh'){h=`<h2>تلاوات التراويح</h2><div class="note">ليالي التراويح والتهجد من الحرم المكي: صوتاً وبالفيديو، بلا تكرار. المصدر: أرشيف الإنترنت (archive.org) والقناة الرسمية للشيخ على تيليجرام @b_m_turki ويوتيوب.</div>`+(window.taraHTML?taraHTML():'')}
  else if(tab=='audio'){h=`<h2>الفروض صوتاً</h2><div class="note">تسجيلات صوتية كاملة لصلوات الشيخ بدر التركي في الحرم المكي. المصدر: Haramain Recordings (haramain.info). تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f')}
  else if(tab=='taraweeh'){h=`<h2>تلاوات التراويح</h2>`+vtog()+(fmode=='a'?`<div class="note">ليالي التراويح والتهجد صوتاً من الحرم المكي، تعمل في الخلفية. المصدر: أرشيف الإنترنت (archive.org) والقناة الرسمية للشيخ على تيليجرام @b_m_turki.</div>`+audioHTML('t'):`<div class="note">مقاطع فيديو من يوتيوب. استخدم «تسجيلات صوتية» للتشغيل في الخلفية.</div>`+fardHTML('taraweeh'))}
  else if(tab=='releases'){h=`<h2>الإصدارات</h2>`+fardHTML('releases')}
@@ -268,7 +269,7 @@ document.addEventListener('click',e=>{
  if(a){const id=a.dataset.add;const n=Object.keys(lists);const name=prompt('أضف إلى قائمة:\n'+n.join('، '),n[0]);if(name&&lists[name]){if(!lists[name].includes(id))lists[name].push(id);save();toast('تمت الإضافة')}else if(name){lists[name]=[id];save();toast('أُنشئت القائمة وأُضيفت التلاوة')}return}
  if(e.target.id=='mkpl'){const n=$('#newpl').value.trim();if(n&&!lists[n]){lists[n]=[];save();render()}return}
  if(p){const id=p.dataset.play;let src;const parent=p.closest('#view');
-  if(tab=='mushaf'&&p.dataset.src)src=DATA.mushaf;else if(tab=='fav')src=favs.map(i=>all[i]).filter(Boolean);else if(tab=='shorts'||p.classList.contains('short'))src=DATA.shorts;else if(tab=='top')src=DATA.top;else if(tab=='audio'||tab=='audiot')src=DATA.audio.filter(x=>(x.c||'f')==(tab=='audio'?'f':'t')&&x.m==(all[id]||{}).m);else if(DATA[tab])src=DATA[tab];else if(tab=='home')src=DATA.latest.slice(0,8);else src=DATA.library.filter(x=>!q||x.t.includes(q));
+  if(tab=='mushaf'&&p.dataset.src)src=DATA.mushaf;else if(tab=='fav')src=favs.map(i=>all[i]).filter(Boolean);else if(tab=='shorts'||p.classList.contains('short'))src=DATA.shorts;else if(tab=='top')src=DATA.top;else if((tab=='taraweeh'||tab=='audiot')&&window.TQ&&window.TQ.indexOf(id)>=0)src=window.TQ.map(i=>all[i]).filter(Boolean);else if(tab=='audio')src=DATA.audio.filter(x=>(x.c||'f')==(tab=='audio'?'f':'t')&&x.m==(all[id]||{}).m);else if(DATA[tab])src=DATA[tab];else if(tab=='home')src=DATA.latest.slice(0,8);else src=DATA.library.filter(x=>!q||x.t.includes(q));
   if(!src.find(x=>x.id==id))src=[all[id]];queue=src.map(x=>x.id);qi=queue.indexOf(id);play(id);openFull()}});
 
 (function(){let ro=null;
