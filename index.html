@@ -152,6 +152,11 @@ body.dark .hero .ht{color:#b7ac93}
 .rs .act button{width:48px;height:48px;border-radius:50%;border:0;background:#0009;color:#fff;font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .rs .act button b{font-size:20px;line-height:1}
 #rclose{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:310;width:40px;height:40px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:20px}
+
+#full .fh{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+#full .fh #fclose{min-width:56px;min-height:44px;font-size:22px;padding:8px 16px;font-weight:700;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#full .fh #fyt{min-height:44px;min-width:44px}
+#full .fgrab{width:46px;height:5px;border-radius:3px;background:rgba(255,255,255,.55);margin:0 auto}
 </style>
 </head>
 <body>
@@ -169,7 +174,7 @@ setTimeout(go,3000)})();
 </header>
 <nav id="nav"></nav>
 <main id="view"></main>
-<div id="full"><div class="fh"><button id="fclose" title="رجوع">▾</button><b id="fhead">التشغيل</b><button id="fyt" title="فتح في يوتيوب">↗</button></div>
+<div id="full"><div class="fh"><button id="fclose" title="تصغير" aria-label="تصغير المشغل">⌄</button><b id="fhead">التشغيل</b><button id="fyt" title="فتح في يوتيوب">↗</button></div>
  <div id="fbody"><div id="fpic"></div><div id="ftitle"></div><div id="fsub">الشيخ بدر التركي</div>
  <div class="frow"><button id="fshare" title="مشاركة">⤴</button><button id="ffav" title="مفضلة">☆</button><button id="frep" title="تكرار">⟳</button><button id="fvol" title="كتم الصوت">🔊</button><button id="fdl" title="تنزيل">⬇</button><button id="fspd" title="السرعة">1x</button></div>
  <div class="seek"><span id="ftc">0:00</span><input type="range" id="fseek" min="0" max="1000" value="0"><span id="ftd">0:00</span></div>
@@ -387,6 +392,25 @@ document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>{tab=b.data
 document.addEventListener('click',e=>{if(e.target.closest('#hsearch')){tab='library';render();scrollTo(0,0)}if(e.target.closest('#hmenu')){tab='more';render();scrollTo(0,0)}});
 if(location.hash&&tabs.some(t=>t[0]==location.hash.slice(1)))tab=location.hash.slice(1);if('serviceWorker'in navigator&&location.protocol.startsWith('http')){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update()}).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}})}
 render();
+</script>
+<script>
+(function(){
+var B=document.body,pushed=false,fromPop=false;
+function isOpen(){return B.classList.contains('fullp')}
+function closeFull(){if(isOpen())B.classList.remove('fullp')}
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('#fclose')){e.preventDefault();closeFull()}},true);
+document.addEventListener('touchend',function(e){var t=e.target;if(t&&t.closest&&t.closest('#fclose')){e.preventDefault();closeFull()}},true);
+var f=document.getElementById('full'),sy=0,sx=0,st=0,ok=false;
+if(f){
+f.addEventListener('touchstart',function(e){var t=e.target;ok=!(t.closest&&t.closest('input,#fseek,.fctl'));var p=e.touches[0];sy=p.clientY;sx=p.clientX;st=Date.now()},{passive:true});
+f.addEventListener('touchend',function(e){if(!ok)return;var p=e.changedTouches[0],dy=p.clientY-sy,dx=p.clientX-sx;if(dy>80&&Math.abs(dx)<Math.abs(dy)*0.7&&Date.now()-st<900)closeFull()},{passive:true});
+}
+new MutationObserver(function(){
+ if(isOpen()&&!pushed){try{history.pushState({full:1},'')}catch(e){}pushed=true}
+ else if(!isOpen()&&pushed){pushed=false;if(!fromPop&&history.state&&history.state.full){try{history.back()}catch(e){}}}
+}).observe(B,{attributes:true,attributeFilter:['class']});
+window.addEventListener('popstate',function(){if(isOpen()){fromPop=true;pushed=false;closeFull();fromPop=false}});
+})();
 </script>
 </body>
 </html>
