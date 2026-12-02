@@ -16,7 +16,7 @@ var HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:
 function hparts(k,add){var d=new Date(Date.UTC(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8))+(add||0)*864e5),P={};HF.formatToParts(d).forEach(function(p){P[p.type]=+p.value});return P}
 function classifyAudio(x){
  var t=x.t||'';var y=0,n=0,k=x.k;
- if(k){var h=hparts(k,0);y=h.year;if(h.month==9)n=h.day}
+ if(k){var h=hparts(k,1);y=h.year;if(h.month==9)n=h.day}
  else{var m=(x.m||'').match(/^h(\d{4})/);y=m?+m[1]:0;var q=dg(t).match(/ليلة\s*(\d{1,2})/);n=q?+q[1]:0;var y2=dg(t).match(/(14\d\d)/);if(y2)y=+y2[1]}
  var cat='full';
  if(/قنوت|دعاء|أدعية/.test(t))cat='dua';else if(/^سورة/.test(t))cat='surah';
