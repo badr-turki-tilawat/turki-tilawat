@@ -60,13 +60,21 @@ h2{font-size:18px;margin:18px 0 10px;color:var(--acc)}
 .prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:10px;z-index:20;font-size:13px}
 
-#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 30%,#13805f,#083d2d 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;transition:opacity .6s,visibility .6s}
+#splash{position:fixed;inset:0;z-index:99;background:#f7f4ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='0.05'%3E%3Cpath d='M45 6l10 29 29 10-29 10-10 29-10-29-29-10 29-10z'/%3E%3Ccircle cx='45' cy='45' r='8'/%3E%3C/g%3E%3C/svg%3E");color:#0f6b4f;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:40px 20px;text-align:center;transition:opacity .6s,visibility .6s}
 #splash.out{opacity:0;visibility:hidden}
-#sphoto{width:190px;height:190px;border-radius:50%;border:4px solid var(--acc2);background:#0b4f3a center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:72px;color:var(--acc2);box-shadow:0 10px 40px rgba(0,0,0,.4);animation:pop .9s ease-out}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-#splash h2{margin:8px 0 0;font-size:28px;color:#fff}
-#splash p{margin:0;opacity:.85}
-#splash .enter{margin-top:18px;background:var(--acc2);color:#143;border:0;border-radius:24px;padding:12px 38px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.sframe{position:relative;width:min(62vw,250px);height:min(62vw,250px);animation:pop .9s ease-out;filter:drop-shadow(0 12px 30px rgba(15,107,79,.25))}
+.sframe .st{position:absolute;inset:0;clip-path:polygon(50.0% 0.0%,65.5% 12.6%,85.4% 14.6%,87.4% 34.5%,100.0% 50.0%,87.4% 65.5%,85.4% 85.4%,65.5% 87.4%,50.0% 100.0%,34.5% 87.4%,14.6% 85.4%,12.6% 65.5%,0.0% 50.0%,12.6% 34.5%,14.6% 14.6%,34.5% 12.6%)}
+.sframe .out{background:linear-gradient(160deg,#e8c860,#c9a227 40%,#f0d67c 70%,#b8912a)}
+.sframe .mid{inset:5px;background:radial-gradient(circle at 50% 35%,#189a75,#0b4f3a 75%)}
+.sframe .ph{inset:11px;background:#0b4f3a center/cover no-repeat}
+.sbot{display:flex;flex-direction:column;align-items:center}
+.sttl{font-family:'Amiri',serif;font-size:17px;color:#0f6b4f;letter-spacing:.5px}
+.sname{font-family:'Aref Ruqaa',serif;font-size:min(9vw,40px);line-height:1.5;color:#b8912a;text-shadow:0 1px 0 #f0d67c}
+.sdiv{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.sdiv i{width:64px;height:1px;background:#c9a227;opacity:.75}
+.sdiv b{width:9px;height:9px;background:#c9a227;transform:rotate(45deg);display:block}
+.sspin{width:28px;height:28px;border-radius:50%;border:3px solid rgba(201,162,39,.25);border-top-color:#c9a227;animation:spspin 1s linear infinite;margin-top:18px}
+@keyframes spspin{to{transform:rotate(360deg)}}
 
 #full{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}
 body.fullp #full{display:flex}
@@ -131,13 +139,13 @@ body.dark .hero .ht{color:#b7ac93}
 </style>
 </head>
 <body>
-<div id="splash"><div id="sphoto">☪</div><h2>الشيخ بدر التركي</h2><p>إمام وخطيب المسجد الحرام</p><button class="enter" id="senter">ادخل</button></div>
+<div id="splash"><div class="sframe"><div class="st out"></div><div class="st mid"></div><div class="st ph" id="sphoto"></div></div><div class="sbot"><div class="sttl">تلاوات فضيلة الشيخ</div><div class="sname">بدر بن محمد التركي</div><div class="sdiv"><i></i><b></b><i></i></div><div class="sspin"></div></div></div>
 <script src="photo.js" onerror="void 0"></script>
 <script>
 (function(){var s=document.getElementById('splash');if(sessionStorage.getItem('seen')){s.classList.add('out');return}
 if(window.TURKI_PHOTO){var p=document.getElementById('sphoto');p.style.backgroundImage='url('+window.TURKI_PHOTO+')';p.textContent=''}
 function go(){sessionStorage.setItem('seen','1');s.classList.add('out')}
-document.getElementById('senter').onclick=go;setTimeout(go,3500)})();
+setTimeout(go,3000)})();
 </script>
 <header>
  <div class="top"><div><h1>تلاوات الشيخ بدر التركي</h1><div class="sub">إمام وخطيب المسجد الحرام · استمع وتصفّح وشارك</div></div>
@@ -263,11 +271,34 @@ const MN=['يناير','فبراير','مارس','أبريل','مايو','يون
 const HLAB={};
 const _hf1=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric'});
 const _hf2=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{month:'long'});
-function hdate(x){if(x._h===undefined){x._h=null;try{const k=x.k||'';if(k.length==8){const dt=new Date(Date.UTC(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8)));const P={};_hf1.formatToParts(dt).forEach(p=>P[p.type]=p.value);if(P.year&&+P.year>1400&&+P.year<1500){const mn=_hf2.format(dt);x._h={y:+P.year,m:+P.month,mn:mn,key:'h'+P.year+'-'+String(P.month).padStart(2,'0'),txt:(+P.day)+' '+mn+' '+P.year+' هـ'}}}}catch(e){}}return x._h}
+const HMN={'محرم':1,'صفر':2,'ربيع الأول':3,'ربيع الآخر':4,'جمادى الأولى':5,'جمادى الآخرة':6,'رجب':7,'شعبان':8,'رمضان':9,'شوال':10,'ذو القعدة':11,'ذو الحجة':12};
+function hdate(x){
+ if(x._h===undefined){
+  x._h=null;
+  try{
+   const k=x.k||'';
+   if(k.length==8){
+    const dt=new Date(Date.UTC(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8)));
+    const P={};
+    _hf1.formatToParts(dt).forEach(p=>P[p.type]=p.value);
+    if(P.year&&+P.year>1400&&+P.year<1500){
+     const mn=_hf2.format(dt);
+     x._h={y:+P.year,m:+P.month,mn:mn,key:'h'+P.year+'-'+String(P.month).padStart(2,'0'),txt:(+P.day)+' '+mn+' '+P.year+' هـ'};
+    }
+   }else{
+    const mt=x.t.match(/(\d+)\s+(محرم|صفر|ربيع الأول|ربيع الآخر|جمادى الأولى|جمادى الآخرة|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة)\s+(\d{4})/);
+    if(mt){
+     const y=+mt[3],mn=mt[2];
+     x._h={y:y,m:HMN[mn],mn:mn,key:'h'+y+'-'+String(HMN[mn]).padStart(2,'0'),txt:null};
+    }
+   }
+  }catch(e){}
+ }
+ return x._h}
 DATA.audio.forEach(x=>{const h=hdate(x);if(h){x.th=x.t.split(' · ')[0]+' · '+h.txt;x.g=x.t.split(' · ').slice(1).join(' · ');HLAB[h.key]=h.mn+' '+h.y+' هـ'}});
 function arow(x){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}"><div class="aic" data-play="${x.id}">♪</div><div class="meta" data-play="${x.id}"><div class="ttl">${esc(x.th||x.t)}</div><div class="info">${esc(x.s)}${x.g?' · '+x.g:''} · المصدر: ${x.src||'Haramain Recordings'}</div></div><button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button></div>`}
-function lab(m){if(HLAB[m])return HLAB[m];return MN[+m.slice(5)-1]+' '+m.slice(0,4)}
-function audioHTML(cat){const g={};DATA.audio.filter(x=>(x.c||'f')==cat).forEach(x=>{const h=hdate(x);const k=h?h.key:('g'+(x.m||''));(g[k]=g[k]||[]).push(x)});const ms=Object.keys(g).sort((a,b)=>((a[0]=='g')-(b[0]=='g'))||b.localeCompare(a));
+function lab(m){if(HLAB[m])return HLAB[m];if(m[0]=='h')return 'سنة '+m.slice(1)+' هـ';return MN[+m.slice(5)-1]+' '+m.slice(0,4)}
+function audioHTML(cat){const g={};DATA.audio.filter(x=>(x.c||'f')==cat).forEach(x=>{const h=hdate(x);const k=h?h.key:((x.m||'')[0]=='h'?x.m:('g'+(x.m||'')));(g[k]=g[k]||[]).push(x)});const ms=Object.keys(g).sort((a,b)=>((a[0]=='g')-(b[0]=='g'))||b.localeCompare(a));
  if(fyear&&g[fyear])return `<button class="back" data-fback="1">→ الأشهر</button><h2>${lab(fyear)} · ${g[fyear].length} تسجيل</h2>`+g[fyear].map(arow).join('');
  return `<div class="fold">`+ms.map(m=>`<div class="yr" data-fyear="${m}"><span class="fic"></span>${lab(m)}<small>(${g[m].length}) التسجيلات</small></div>`).join('')+`</div>`}
 let dip=null;const isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
