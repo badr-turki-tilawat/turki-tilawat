@@ -330,7 +330,7 @@ function hdate(x){
   }catch(e){}
  }
  return x._h}
-DATA.audio.forEach(x=>{const h=hdate(x);if(h){x.th=x.t.split(' · ')[0]+' · '+h.txt;x.g=x.t.split(' · ').slice(1).join(' · ');HLAB[h.key]=h.mn+' '+h.y+' هـ'}});
+DATA.audio.forEach(x=>{const h=hdate(x);if(h){if(h.txt){x.th=x.t.split(' · ')[0]+' · '+h.txt;x.g=x.t.split(' · ').slice(1).join(' · ')}HLAB[h.key]=h.mn+' '+h.y+' هـ'}});
 function arow(x){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}"><div class="aic" data-play="${x.id}">♪</div><div class="meta" data-play="${x.id}"><div class="ttl">${esc(x.th||x.t)}</div><div class="info">${esc(x.s)}${x.g?' · '+x.g:''} · المصدر: ${x.src||'Haramain Recordings'}</div></div><button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button></div>`}
 function lab(m){if(HLAB[m])return HLAB[m];if(m[0]=='h')return 'سنة '+m.slice(1)+' هـ';return MN[+m.slice(5)-1]+' '+m.slice(0,4)}
 function audioHTML(cat){let r='';try{r=audioHTML0(cat)}catch(e){r=''}if(cat=='t'){const v=(DATA.taraweeh||[]).length;if(!/class="yr"|class="item/.test(r)&&v)return `<div class="note">لا تتوفر تسجيلات صوتية منفصلة هنا، هذه مقاطع الفيديو.</div>`+fardHTML('taraweeh');if(v&&fyear){const nn=(DATA.taraweeh||[]).filter(x=>yearOf(x)==fyear&&/ليلة|ليالي/.test(x.t));if(nn.length)r+=`<h3 class="mh">ليالي القناة (يوتيوب، لا تعمل في الخلفية) · ${nn.length}</h3>`+taraweehPage(nn)}if(v&&!fyear)r+=`<div class="note" style="margin-top:12px">ليالٍ أكثر متوفرة في المقاطع المرئية. <button class="btn" style="background:var(--acc)" data-fm="v">عرض مقاطع الفيديو</button></div>`}return r}
