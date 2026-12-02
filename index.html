@@ -157,6 +157,10 @@ body.dark .hero .ht{color:#b7ac93}
 #full .fh #fclose{min-width:56px;min-height:44px;font-size:17px;padding:8px 16px;font-weight:700;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #full .fh #fyt{min-height:44px;min-width:44px}
 #full .fgrab{width:46px;height:5px;border-radius:3px;background:rgba(255,255,255,.55);margin:0 auto}
+
+#pclose,#fstop{font-size:20px;font-weight:700;min-width:44px;min-height:44px;touch-action:manipulation}
+#pclose{color:var(--ink)}
+#full .fh #fstop{padding:8px 12px}
 </style>
 </head>
 <body>
@@ -410,6 +414,29 @@ new MutationObserver(function(){
  else if(!isOpen()&&pushed){pushed=false;if(!fromPop&&history.state&&history.state.full){try{history.back()}catch(e){}}}
 }).observe(B,{attributes:true,attributeFilter:['class']});
 window.addEventListener('popstate',function(){if(isOpen()){fromPop=true;pushed=false;closeFull();fromPop=false}});
+})();
+</script>
+<script>
+(function(){
+function stopAll(){
+ try{if(typeof AU!=='undefined'){AU.pause();AU.removeAttribute('src');AU.load()}}catch(e){}
+ try{if(typeof player!=='undefined'&&player&&player.stopVideo)player.stopVideo()}catch(e){}
+ try{if(typeof player!=='undefined'&&player&&player.pauseVideo)player.pauseVideo()}catch(e){}
+ try{queue=[];qi=-1}catch(e){}
+ document.body.classList.remove('fullp');
+ var pl=document.getElementById('player');if(pl)pl.classList.add('idle');
+ try{var pp=document.getElementById('pp');if(pp)pp.textContent='\u25B6';var fp=document.getElementById('fpp');if(fp)fp.textContent='\u25B6'}catch(e){}
+ try{document.title='\u062A\u0644\u0627\u0648\u0627\u062A \u0627\u0644\u0634\u064A\u062E \u0628\u062F\u0631 \u0627\u0644\u062A\u0631\u0643\u064A'}catch(e){}
+ try{if('mediaSession' in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}catch(e){}
+}
+window.stopAllPlayback=stopAll;
+var bar=document.querySelector('#player .bar');
+if(bar&&!document.getElementById('pclose')){var b=document.createElement('button');b.className='ic';b.id='pclose';b.title='إغلاق';b.setAttribute('aria-label','إغلاق المشغل وإيقاف التشغيل');b.textContent='\u2715';bar.appendChild(b)}
+var fh=document.querySelector('#full .fh'),fy=document.getElementById('fyt');
+if(fh&&!document.getElementById('fstop')){var c=document.createElement('button');c.id='fstop';c.title='إيقاف وإغلاق';c.setAttribute('aria-label','إيقاف التشغيل وإغلاق المشغل');c.textContent='\u2715';fh.insertBefore(c,fy||null)}
+function hit(e){var t=e.target;if(t&&t.closest&&t.closest('#pclose,#fstop')){e.preventDefault();e.stopPropagation();stopAll()}}
+document.addEventListener('click',hit,true);
+document.addEventListener('touchend',hit,true);
 })();
 </script>
 </body>
