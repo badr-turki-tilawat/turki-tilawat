@@ -210,7 +210,7 @@ setTimeout(go,3000)})();
 <script src="audio3.js" onerror="void 0"></script>
 <script src="audio4.js" onerror="void 0"></script>
 <script src="audio5.js" onerror="void 0"></script>
-<script src="tara.js?v=35" onerror="void 0"></script><script src="reels.js?v=1" onerror="void 0"></script>
+<script src="tara.js?v=35" onerror="void 0"></script><script src="reels.js?v=2" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد'],['about','عن الشيخ']];
@@ -246,6 +246,7 @@ function render(){nav();const v=$('#view');let h='';document.body.classList.togg
  else if(tab=='taraweeh'){h=`<h2>تلاوات التراويح</h2>`+vtog()+(fmode=='a'?`<div class="note">ليالي التراويح والتهجد صوتاً من الحرم المكي، تعمل في الخلفية. المصدر: أرشيف الإنترنت (archive.org) والقناة الرسمية للشيخ على تيليجرام @b_m_turki.</div>`+audioHTML('t'):`<div class="note">مقاطع فيديو من يوتيوب. استخدم «تسجيلات صوتية» للتشغيل في الخلفية.</div>`+fardHTML('taraweeh'))}
  else if(tab=='releases'){h=`<h2>الإصدارات</h2>`+fardHTML('releases')}
  else if(tab=='top'){h=`<h2>الأكثر استماعاً</h2>`+listHTML(DATA.top)}
+ else if(tab=='shorts'&&window.REELS&&window.REELS.items.length){const ht=(x,i)=>`<div class="short" data-play="${x.id}" style="background:linear-gradient(160deg,#1b3a2f,#0b1a14);display:flex;flex-direction:column;justify-content:flex-end;padding:10px;color:#fff"><div style="font-size:30px;opacity:.85">▶</div><div style="font-size:12px;line-height:1.5;margin-top:6px">${esc(x.t)}</div></div>`;h=`<h2>أحدث اللقطات</h2><div class="grid">`+window.REELS.items.slice(0,10).map(ht).join('')+`</div>`+(window.REELS.items.length>10?`<h2>لقطات سابقة</h2><div class="grid">`+window.REELS.items.slice(10).map(ht).join('')+`</div>`:'')}
  else if(tab=='shorts'){h=`<h2>أحدث ١٠ لقطات</h2><div class="grid">`+DATA.shorts.slice(0,10).map((x,i)=>sh(x,i+1)).join('')+`</div><h2>لقطات سابقة</h2><div class="grid">`+DATA.shorts.slice(10).map(sh).join('')+`</div>`}
  else if(tab=='mushaf'){h=`<h2>المصحف المرتل</h2><div class="grid">`+DATA.mushaf.map((x,i)=>`<div class="surah ${queue[qi]==x.id?'playing':''}" data-play="${x.id}" data-src="mushaf">${x.t}<small>${i+1} · ${fmt(x.d)}</small></div>`).join('')+`</div><h2>سور كاملة من الحرم</h2>`+listHTML(DATA.complete)+msAudio()}
  else if(tab=='fav'){h=`<h2>المفضلة</h2>`+listHTML(favs.map(i=>all[i]).filter(Boolean))+`<h2>قوائم التشغيل</h2><div class="pl"><input class="search" id="newpl" placeholder="اسم قائمة جديدة" style="margin:0"><button class="btn" style="background:var(--acc)" id="mkpl">إنشاء</button></div>`+Object.entries(lists).map(([n,ids])=>`<h2 style="font-size:15px">${esc(n)} (${ids.length})</h2>`+listHTML(ids.map(i=>all[i]).filter(Boolean))).join('')+`<div class="empty">المفضلة والقوائم محفوظة على هذا الجهاز.</div>`}
