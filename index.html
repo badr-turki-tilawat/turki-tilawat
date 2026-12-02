@@ -127,6 +127,10 @@ body.dark .hero .ht{color:#b7ac93}
 #tabbar button{flex:1;background:none;border:0;font:inherit;font-size:11px;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px}
 #tabbar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #tabbar button.on{color:var(--acc);font-weight:700}
+.mh{color:var(--acc);font-size:17px;margin:18px 4px 8px;border-bottom:1px solid var(--line);padding-bottom:6px;scroll-margin-top:70px}
+.midx{position:fixed;left:0;top:110px;display:flex;flex-direction:column;gap:2px;z-index:5;padding:2px}
+.midx button{width:24px;height:24px;border:0;background:none;color:var(--mute);font:inherit;font-size:12px;cursor:pointer;border-radius:6px}
+.midx button:active{background:var(--acc);color:#fff}
 .mrow{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-bottom:8px;cursor:pointer;font-size:15px}
 .mrow small{color:var(--mute);font-size:12px}
 .qpage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;font-family:'Amiri',serif;font-size:25px;line-height:2.3;text-align:justify}
@@ -283,13 +287,13 @@ function hdate(x){
     _hf1.formatToParts(dt).forEach(p=>P[p.type]=p.value);
     if(P.year&&+P.year>1400&&+P.year<1500){
      const mn=_hf2.format(dt);
-     x._h={y:+P.year,m:+P.month,mn:mn,key:'h'+P.year+'-'+String(P.month).padStart(2,'0'),txt:(+P.day)+' '+mn+' '+P.year+' هـ'};
+     x._h={y:+P.year,m:+P.month,d:+P.day,mn:mn,key:'h'+P.year+'-'+String(P.month).padStart(2,'0'),txt:(+P.day)+' '+mn+' '+P.year+' هـ'};
     }
    }else{
     const mt=x.t.match(/(\d+)\s+(محرم|صفر|ربيع الأول|ربيع الآخر|جمادى الأولى|جمادى الآخرة|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة)\s+(\d{4})/);
     if(mt){
      const y=+mt[3],mn=mt[2];
-     x._h={y:y,m:HMN[mn],mn:mn,key:'h'+y+'-'+String(HMN[mn]).padStart(2,'0'),txt:null};
+     x._h={y:y,m:HMN[mn],d:+mt[1],mn:mn,key:'h'+y+'-'+String(HMN[mn]).padStart(2,'0'),txt:null};
     }
    }
   }catch(e){}
@@ -298,9 +302,10 @@ function hdate(x){
 DATA.audio.forEach(x=>{const h=hdate(x);if(h){x.th=x.t.split(' · ')[0]+' · '+h.txt;x.g=x.t.split(' · ').slice(1).join(' · ');HLAB[h.key]=h.mn+' '+h.y+' هـ'}});
 function arow(x){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}"><div class="aic" data-play="${x.id}">♪</div><div class="meta" data-play="${x.id}"><div class="ttl">${esc(x.th||x.t)}</div><div class="info">${esc(x.s)}${x.g?' · '+x.g:''} · المصدر: ${x.src||'Haramain Recordings'}</div></div><button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button></div>`}
 function lab(m){if(HLAB[m])return HLAB[m];if(m[0]=='h')return 'سنة '+m.slice(1)+' هـ';return MN[+m.slice(5)-1]+' '+m.slice(0,4)}
-function audioHTML(cat){const g={};DATA.audio.filter(x=>(x.c||'f')==cat).forEach(x=>{const h=hdate(x);const k=h?h.key:((x.m||'')[0]=='h'?x.m:('g'+(x.m||'')));(g[k]=g[k]||[]).push(x)});const ms=Object.keys(g).sort((a,b)=>((a[0]=='g')-(b[0]=='g'))||b.localeCompare(a));
- if(fyear&&g[fyear])return `<button class="back" data-fback="1">→ الأشهر</button><h2>${lab(fyear)} · ${g[fyear].length} تسجيل</h2>`+g[fyear].map(arow).join('');
- return `<div class="fold">`+ms.map(m=>`<div class="yr" data-fyear="${m}"><span class="fic"></span>${lab(m)}<small>(${g[m].length}) التسجيلات</small></div>`).join('')+`</div>`}
+function audioHTML(cat){const items=DATA.audio.filter(x=>(x.c||'f')==cat);const ys={};items.forEach(x=>{const h=hdate(x);const y=h?String(h.y):(((x.m||'')[0]=='h')?x.m.slice(1):'غير مؤرخ');(ys[y]=ys[y]||[]).push(x)});
+ const ykeys=Object.keys(ys).sort((a,b)=>(a=='غير مؤرخ')-(b=='غير مؤرخ')||b.localeCompare(a));
+ if(fyear&&ys[fyear])return `<button class="back" data-fback="1">→ السنوات</button><h2>عام ${fyear} هـ · ${ys[fyear].length} تسجيل</h2>`+yearPage(ys[fyear],hdate,arow);
+ return `<div class="fold">`+ykeys.map(y=>`<div class="yr" data-fyear="${y}"><span class="fic"></span>عام ${y}${y=='غير مؤرخ'?'':' هـ'}<small>التسجيلات (${ys[y].length})</small></div>`).join('')+`</div>`}
 let dip=null;const isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!standalone)$('#inst').style.display=''});
 if(isiOS&&!standalone)$('#inst').style.display='';
@@ -309,10 +314,22 @@ $('#inst').onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null;
 window.addEventListener('appinstalled',()=>{$('#inst').style.display='none'});
 const AR='٠١٢٣٤٥٦٧٨٩';let fyear=null;
 const yearOf=x=>{const m=((x.h||'')+' '+x.t).replace(/[٠-٩]/g,c=>AR.indexOf(c)).match(/1[34]\d\d/);return m?m[0]:'غير مؤرخ'};
+const HMN2=['','محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+function hmonV(x){const t=(((x.h||'')+' '+(x.t||'')).replace(/[٠-٩]/g,c=>AR.indexOf(c)));let m=t.match(/(\d{1,2})\s+(محرم|صفر|ربيع الأول|ربيع الآخر|جمادى الأولى|جمادى الآخرة|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة)\s+(14\d\d)/);if(m)return{y:+m[3],m:HMN[m[2]],d:+m[1],mn:m[2]};m=t.match(/(\d{1,2})[-\/](\d{1,2})[-\/](14\d\d)/);if(m)return{y:+m[3],m:+m[2],d:+m[1],mn:HMN2[+m[2]]||''};const y=t.match(/(14\d\d)/);return y?{y:+y[1],m:0,d:0,mn:''}:null}
+function yearPage(items,hfn,rowFn){const ym={};items.forEach(x=>{const h=hfn(x)||{m:0,mn:'',d:0};(ym[h.m]=ym[h.m]||{mn:h.mn,items:[]}).items.push(x)});
+ const mkeys=Object.keys(ym).map(Number).sort((a,b)=>(a||99)-(b||99));
+ mkeys.forEach(m=>ym[m].items.sort((a,b)=>(((hfn(a)||{}).d)||0)-(((hfn(b)||{}).d)||0)));
+ const idx=mkeys.filter(m=>m).map(m=>`<button data-mjump="${m}">${m}</button>`).join('');
+ let h=`<div class="midx">${idx}</div>`;
+ mkeys.forEach(m=>{h+=`<h3 class="mh" id="mh-${m}">${m?('شهر '+m+(ym[m].mn?' · '+ym[m].mn:'')):'أخرى'}</h3>`+ym[m].items.map(rowFn).join('')});
+ return h}
+function taraweehPage(items){const nt=x=>{if(x.n)return x.n;const m=((x.t||'').replace(/[٠-٩]/g,c=>AR.indexOf(c))).match(/ليلة\s*(\d{1,2})/);return m?+m[1]:99};
+ const it=items.slice().sort((a,b)=>nt(a)-nt(b));return it.map(row).join('')}
 function fardHTML(k){k=k||'fard';const items=DATA[k];const g={};items.forEach(x=>(g[yearOf(x)]=g[yearOf(x)]||[]).push(x));const und=(g['غير مؤرخ']||[]).length;if(und>items.length*0.5)return listHTML(items);const ys=Object.keys(g).sort((a,b)=>(a=='غير مؤرخ')-(b=='غير مؤرخ')||b.localeCompare(a));
- if(fyear&&g[fyear])return `<button class="back" data-fback="1">→ السنوات</button><h2>${fyear}هـ · ${g[fyear].length} مقطع</h2>`+listHTML(g[fyear]);
- return `<div class="fold">`+ys.map(y=>`<div class="yr" data-fyear="${y}"><span class="fic"></span>${y}هـ<small>(${g[y].length}) التلاوات</small></div>`).join('')+`</div>`}
+ if(fyear&&g[fyear])return `<button class="back" data-fback="1">→ السنوات</button><h2>عام ${fyear} هـ · ${g[fyear].length} ${k=='taraweeh'?'ليلة ومقطع':'تسجيل'}</h2>`+(k=='taraweeh'?taraweehPage(g[fyear]):yearPage(g[fyear],hmonV,row));
+ return `<div class="fold">`+ys.map(y=>`<div class="yr" data-fyear="${y}"><span class="fic"></span>${y=='غير مؤرخ'?y:'عام '+y+' هـ'}<small>التلاوات (${g[y].length})</small></div>`).join('')+`</div>`}
 document.addEventListener('click',e=>{const y=e.target.closest('[data-fyear]');if(y){fyear=y.dataset.fyear;render();scrollTo(0,0)}if(e.target.closest('[data-fback]')){fyear=null;render()}});
+document.addEventListener('click',e=>{const mj=e.target.closest('[data-mjump]');if(mj){const t=document.getElementById('mh-'+mj.dataset.mjump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
 function openFull(){document.body.classList.add('fullp');syncFull()}
 function syncFull(){const id=queue[qi];if(!id)return;const x=all[id];$('#ftitle').textContent=clean(x.t);$('#ffav').textContent=favs.includes(id)?'★':'☆';$('#frep').classList.toggle('on',repeat);const sn={home:'الرئيسية',latest:'آخر الإضافات',library:'التلاوات',khutab:'الخطب',fard:'الفروض',audio:'الفروض',audiot:'التراويح',taraweeh:'التراويح',releases:'الإصدارات',top:'الأكثر استماعاً',extra:'منوعات',shorts:'اللقطات',mushaf:'المصحف المرتل',fav:'المفضلة',read:'قراءة القرآن',more:'المزيد'}[tab]||'تلاوات';const yv=isA?lab((hdate(x)||{}).key||x.m||''):yearOf(x);const yr=isA?yv:(yv=='غير مؤرخ'?yv:yv+'هـ');$('#fhead').textContent=yr;$('#fsub').textContent=sn+' ‹ '+yr+(isA?' · المصدر: '+(x.src||'Haramain Recordings'):' · الشيخ بدر التركي');$('#fyt').style.display=isA?'none':''}
 $('#fclose').onclick=()=>document.body.classList.remove('fullp');
