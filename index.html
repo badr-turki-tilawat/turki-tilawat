@@ -210,7 +210,7 @@ setTimeout(go,3000)})();
 <script src="audio3.js" onerror="void 0"></script>
 <script src="audio4.js" onerror="void 0"></script>
 <script src="audio5.js" onerror="void 0"></script>
-<script src="tara.js?v=35" onerror="void 0"></script><script src="reels.js?v=3" onerror="void 0"></script>
+<script src="tara.js?v=36" onerror="void 0"></script><script src="reels.js?v=3" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد'],['about','عن الشيخ']];
@@ -357,6 +357,7 @@ function hdate(x){
  }
  return x._h}
 DATA.audio.forEach(x=>{const h=hdate(x);if(h){if(h.txt){x.th=x.t.split(' · ')[0]+' · '+h.txt;x.g=x.t.split(' · ').slice(1).join(' · ')}HLAB[h.key]=h.mn+' '+h.y+' هـ'}});
+DATA.audio.forEach(x=>{if(x.c=='t'&&x.k&&x.k.length==8){const dt=new Date(Date.UTC(+x.k.slice(0,4),+x.k.slice(4,6)-1,+x.k.slice(6,8))+864e5);const P={};_hf1.formatToParts(dt).forEach(p=>P[p.type]=+p.value);if(P.month==9&&P.day>=1){x.th=x.t.split(' · ')[0]+' · ليلة '+P.day+' رمضان '+P.year+' هـ';x.g=x.t.split(' · ').slice(1).join(' · ');x.n=P.day}}});
 function arow(x){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}"><div class="aic" data-play="${x.id}">♪</div><div class="meta" data-play="${x.id}"><div class="ttl">${esc(x.th||x.t)}</div><div class="info">${esc(x.s)}${x.g?' · '+x.g:''} · المصدر: ${x.src||'Haramain Recordings'}</div></div><button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button></div>`}
 function lab(m){if(HLAB[m])return HLAB[m];if(m[0]=='h')return 'سنة '+m.slice(1)+' هـ';return MN[+m.slice(5)-1]+' '+m.slice(0,4)}
 function msAudio(){const it=(DATA.audio||[]).filter(x=>x.c=='s');if(!it.length)return '';return `<h2>سور كاملة صوتاً</h2><div class="note">تعمل في الخلفية. المصدر: القناة الرسمية @b_m_turki على تيليجرام.</div>`+it.map(arow).join('')}
