@@ -1,0 +1,41 @@
+name: import-audio
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/import-audio.yml']
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p audio
+          B=https://github.com/badr-turki-tilawat/turki-tilawat/releases/download/audio-taraweeh
+          curl -fsSL -o audio/t1447_n21.mp3 "$B/10-t1447_n21.mp3"
+          curl -fsSL -o audio/t1447_n22.mp3 "$B/11-t1447_n22.mp3"
+          curl -fsSL -o audio/t1447_n23.mp3 "$B/12-t1447_n23.mp3"
+          curl -fsSL -o audio/t1447_n25.mp3 "$B/13-t1447_n25.mp3"
+          curl -fsSL -o audio/t1447_n27.mp3 "$B/14-t1447_n27.mp3"
+          curl -fsSL -o audio/t1447_n28.mp3 "$B/15-t1447_n28.mp3"
+          curl -fsSL -o audio/t1447_n29.mp3 "$B/16-t1447_n29.mp3"
+          curl -fsSL -o audio/t1447_n30.mp3 "$B/17-t1447_n30.mp3"
+          curl -fsSL -o audio/t1447_n01.mp3 "$B/18-t1447_n01.mp3"
+          curl -fsSL -o audio/t1446_n09.mp3 "$B/21-t1446_n09.mp3"
+          curl -fsSL -o audio/t1446_n22.mp3 "$B/25-t1446_n22.mp3"
+          curl -fsSL -o audio/t1446_n24.mp3 "$B/27-t1446_n24.mp3"
+          curl -fsSL -o audio/t1446_n25.mp3 "$B/28-t1446_n25.mp3"
+          curl -fsSL -o audio/t1446_n27.mp3 "$B/29-t1446_n27.mp3"
+          curl -fsSL -o audio/t1447_n04.mp3 "$B/3-t1447_n04.mp3"
+          curl -fsSL -o audio/t1446_n28.mp3 "$B/30-t1446_n28.mp3"
+          curl -fsSL -o audio/t1446_n30.mp3 "$B/31-t1446_n30.mp3"
+          curl -fsSL -o audio/t1447_n07.mp3 "$B/4-t1447_n07.mp3"
+          curl -fsSL -o audio/t1447_n10.mp3 "$B/5-t1447_n10.mp3"
+          curl -fsSL -o audio/t1447_n11.mp3 "$B/6-t1447_n11.mp3"
+          curl -fsSL -o audio/t1447_n13.mp3 "$B/7-t1447_n13.mp3"
+          curl -fsSL -o audio/t1447_n15.mp3 "$B/8-t1447_n15.mp3"
+          curl -fsSL -o audio/t1447_n19.mp3 "$B/9-t1447_n19.mp3"
+          ls -la audio
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add audio; git diff --cached --quiet || (git commit -m "add taraweeh audio" && git push)
