@@ -198,6 +198,7 @@ setTimeout(go,3000)})();
 <script src="data.js"></script>
 <script src="audio.js" onerror="window.AUDIO=[]"></script>
 <script src="audio2.js" onerror="void 0"></script>
+<script src="audio3.js" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد'],['about','عن الشيخ']];
@@ -230,7 +231,7 @@ function render(){nav();const v=$('#view');let h='';document.body.classList.togg
  else if(tab=='fard'){h=`<h2>تلاوات الفروض</h2>`+vtog()+(fmode=='a'?`<div class="note">تسجيلات صوتية كاملة من الحرم المكي، تعمل في الخلفية وعلى شاشة القفل. المصدر: Haramain Recordings وأرشيف الإنترنت.</div>`+audioHTML('f'):`<div class="note">مقاطع فيديو من قناة وكالة شؤون الأئمة والمؤذنين في يوتيوب، تُحدَّث تلقائياً. الفيديو لا يعمل في الخلفية، استخدم «تسجيلات صوتية» للخلفية.</div>`+fardHTML())}
  else if(tab=='audiot'){h=`<h2>التراويح صوتاً</h2><div class="note">ليالي التراويح والتهجد كما نشرها المصدر. المصدر: archive.org (أرشيف الإنترنت). التسجيلات الكاملة طويلة وقد تحتاج وقتاً للبدء.</div>`+audioHTML('t')}
  else if(tab=='audio'){h=`<h2>الفروض صوتاً</h2><div class="note">تسجيلات صوتية كاملة لصلوات الشيخ بدر التركي في الحرم المكي. المصدر: Haramain Recordings (haramain.info). تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f')}
- else if(tab=='taraweeh'){h=`<h2>تلاوات التراويح</h2>`+vtog()+(fmode=='a'?`<div class="note">ليالي التراويح والتهجد صوتاً من الحرم المكي، تعمل في الخلفية. المصدر: أرشيف الإنترنت (archive.org).</div>`+audioHTML('t'):`<div class="note">مقاطع فيديو من يوتيوب. استخدم «تسجيلات صوتية» للتشغيل في الخلفية.</div>`+fardHTML('taraweeh'))}
+ else if(tab=='taraweeh'){h=`<h2>تلاوات التراويح</h2>`+vtog()+(fmode=='a'?`<div class="note">ليالي التراويح والتهجد صوتاً من الحرم المكي، تعمل في الخلفية. المصدر: أرشيف الإنترنت (archive.org) والقناة الرسمية للشيخ على تيليجرام @b_m_turki.</div>`+audioHTML('t'):`<div class="note">مقاطع فيديو من يوتيوب. استخدم «تسجيلات صوتية» للتشغيل في الخلفية.</div>`+fardHTML('taraweeh'))}
  else if(tab=='releases'){h=`<h2>الإصدارات</h2>`+fardHTML('releases')}
  else if(tab=='top'){h=`<h2>الأكثر استماعاً</h2>`+listHTML(DATA.top)}
  else if(tab=='shorts'){h=`<h2>أحدث ١٠ لقطات</h2><div class="grid">`+DATA.shorts.slice(0,10).map((x,i)=>sh(x,i+1)).join('')+`</div><h2>لقطات سابقة</h2><div class="grid">`+DATA.shorts.slice(10).map(sh).join('')+`</div>`}
