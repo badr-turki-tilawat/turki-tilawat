@@ -304,7 +304,8 @@ function hdate(x){
 DATA.audio.forEach(x=>{const h=hdate(x);if(h){x.th=x.t.split(' · ')[0]+' · '+h.txt;x.g=x.t.split(' · ').slice(1).join(' · ');HLAB[h.key]=h.mn+' '+h.y+' هـ'}});
 function arow(x){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}"><div class="aic" data-play="${x.id}">♪</div><div class="meta" data-play="${x.id}"><div class="ttl">${esc(x.th||x.t)}</div><div class="info">${esc(x.s)}${x.g?' · '+x.g:''} · المصدر: ${x.src||'Haramain Recordings'}</div></div><button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button></div>`}
 function lab(m){if(HLAB[m])return HLAB[m];if(m[0]=='h')return 'سنة '+m.slice(1)+' هـ';return MN[+m.slice(5)-1]+' '+m.slice(0,4)}
-function audioHTML(cat){const items=DATA.audio.filter(x=>(x.c||'f')==cat);const ys={};items.forEach(x=>{const h=hdate(x);const y=h?String(h.y):(((x.m||'')[0]=='h')?x.m.slice(1):'غير مؤرخ');(ys[y]=ys[y]||[]).push(x)});
+function audioHTML(cat){let r='';try{r=audioHTML0(cat)}catch(e){r=''}if(cat=='t'){const v=(DATA.taraweeh||[]).length;if(!/class="yr"|class="item/.test(r)&&v)return `<div class="note">لا تتوفر تسجيلات صوتية منفصلة هنا، هذه مقاطع الفيديو.</div>`+fardHTML('taraweeh');if(v&&!fyear)r+=`<div class="note" style="margin-top:12px">ليالٍ أكثر متوفرة في المقاطع المرئية. <button class="btn" style="background:var(--acc)" data-fm="v">عرض مقاطع الفيديو</button></div>`}return r}
+function audioHTML0(cat){const items=DATA.audio.filter(x=>(x.c||'f')==cat);const ys={};items.forEach(x=>{const h=hdate(x);const y=h?String(h.y):(((x.m||'')[0]=='h')?x.m.slice(1):'غير مؤرخ');(ys[y]=ys[y]||[]).push(x)});
  const ykeys=Object.keys(ys).sort((a,b)=>(a=='غير مؤرخ')-(b=='غير مؤرخ')||b.localeCompare(a));
  if(fyear&&ys[fyear])return `<button class="back" data-fback="1">→ السنوات</button><h2>عام ${fyear} هـ · ${ys[fyear].length} تسجيل</h2>`+(cat=='t'?ys[fyear].slice().sort((a,b)=>(((hdate(a)||{}).m)||0)-(((hdate(b)||{}).m)||0)||(((hdate(a)||{}).d)||0)-(((hdate(b)||{}).d)||0)).map(arow).join(''):yearPage(ys[fyear],hdate,arow));
  return `<div class="fold">`+ykeys.map(y=>`<div class="yr" data-fyear="${y}"><span class="fic"></span>عام ${y}${y=='غير مؤرخ'?'':' هـ'}<small>التسجيلات (${ys[y].length})</small></div>`).join('')+`</div>`}
@@ -355,7 +356,7 @@ fetch('fard.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(Array.isArra
 fetch('taraweeh.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(Array.isArray(j)&&j.length){DATA.taraweeh=j;j.forEach(x=>all[x.id]=x);if(tab=='taraweeh')render()}}).catch(()=>{});
 document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>{tab=b.dataset.tb;q='';fyear=null;qsurah=null;render();scrollTo(0,0)});
 document.addEventListener('click',e=>{if(e.target.closest('#hsearch')){tab='library';render();scrollTo(0,0)}if(e.target.closest('#hmenu')){tab='more';render();scrollTo(0,0)}});
-if(location.hash&&tabs.some(t=>t[0]==location.hash.slice(1)))tab=location.hash.slice(1);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(location.hash&&tabs.some(t=>t[0]==location.hash.slice(1)))tab=location.hash.slice(1);if('serviceWorker'in navigator&&location.protocol.startsWith('http')){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update()}).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}})}
 render();
 </script>
 </body>
