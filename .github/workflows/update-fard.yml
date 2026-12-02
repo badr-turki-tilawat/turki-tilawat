@@ -11,7 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 update_fard.py
+      - run: python3 update_turki.py
       - run: pip install pillow && python3 make_icons.py
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add fard.json *.png; git diff --cached --quiet || (git commit -m "update fard" && git push)
+          git add fard.json taraweeh.json *.png; git diff --cached --quiet || (git commit -m "update fard" && git push)
