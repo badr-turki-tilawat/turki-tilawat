@@ -86,7 +86,6 @@ h2{font-size:18px;margin:18px 0 10px;color:var(--acc)}
 
 #full{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}
 body.fullp #full{display:flex}
-.midx{display:none!important}
 #hsearch{display:none!important}
 @keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #view>*{animation:vin .32s cubic-bezier(.2,.8,.2,1) both}
@@ -146,8 +145,8 @@ body.dark .hero .ht{color:#b7ac93}
 #tabbar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #tabbar button.on{color:var(--acc);font-weight:700}
 .mh{color:var(--acc);font-size:17px;margin:18px 4px 8px;border-bottom:1px solid var(--line);padding-bottom:6px;scroll-margin-top:70px}
-.midx{position:fixed;left:0;top:50%;transform:translateY(-50%);max-height:60dvh;overflow:hidden;display:flex;flex-direction:column;gap:2px;z-index:5;padding:2px}
-.midx button{width:24px;height:24px;border:0;background:none;color:var(--mute);font:inherit;font-size:12px;cursor:pointer;border-radius:6px}
+.midx{position:fixed;left:4px;top:50%;transform:translateY(-50%);max-height:62dvh;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:3px;z-index:5;padding:5px 3px;background:var(--card);border:1px solid var(--bd,#0002);border-radius:16px;box-shadow:0 4px 14px #0003;opacity:.94}.midx::-webkit-scrollbar{display:none}
+.midx button{width:26px;height:26px;border:0;background:none;color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer;border-radius:50%;flex:none;padding:0}
 .midx button:active{background:var(--acc);color:#fff}
 .mrow{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-bottom:8px;cursor:pointer;font-size:15px}
 .mrow small{color:var(--mute);font-size:12px}
@@ -422,7 +421,7 @@ function hmonV(x){const t=(((x.h||'')+' '+(x.t||'')).replace(/[٠-٩]/g,c=>AR.in
 function yearPage(items,hfn,rowFn){const ym={};items.forEach(x=>{const h=hfn(x)||{m:0,mn:'',d:0};(ym[h.m]=ym[h.m]||{mn:h.mn,items:[]}).items.push(x)});
  const mkeys=Object.keys(ym).map(Number).sort((a,b)=>(a||99)-(b||99));
  mkeys.forEach(m=>ym[m].items.sort((a,b)=>(((hfn(a)||{}).d)||0)-(((hfn(b)||{}).d)||0)));
- const idx=mkeys.filter(m=>m).map(m=>`<button data-mjump="${m}">${m}</button>`).join('');
+ const idx=mkeys.filter(m=>m).map(m=>`<button data-mjump="${m}" title="${HMN2[m]||''}" aria-label="${HMN2[m]||m}">${m}</button>`).join('');
  let h=`<div class="midx">${idx}</div>`;
  mkeys.forEach(m=>{h+=`<h3 class="mh" id="mh-${m}">${m?('شهر '+m+(ym[m].mn?' · '+ym[m].mn:'')):'أخرى'}</h3>`+ym[m].items.map(rowFn).join('')});
  return h}
