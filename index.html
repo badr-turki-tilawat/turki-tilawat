@@ -231,7 +231,7 @@ setTimeout(go,3000)})();
 <script>
 const $=s=>document.querySelector(s);
 const tabsOld=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['exc','مقتطفات'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','المصحف المرتل'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد'],['about','نبذة عن الشيخ']];
-const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['fard','الفروض'],['taraweeh','التراويح'],['khutab','الخطب'],['exc','مقتطفات'],['mushaf','سور كاملة'],['read','قراءة القرآن'],['fav','المفضلة'],['more','المزيد'],['about','نبذة عن الشيخ']];
+const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['fard','الفروض'],['taraweeh','التراويح'],['khutab','الخطب'],['exc','مقتطفات'],['shorts','اللقطات'],['mushaf','سور كاملة'],['read','قراءة القرآن'],['fav','المفضلة'],['more','المزيد'],['about','نبذة عن الشيخ']];
 let tab='home',queue=[],qi=-1,repeat=false,player=null,ready=false,pendingId=null,q='';
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let favs=LS('favs',[]),lists=LS('lists',{'قائمتي':[]}),resume=LS('resume',{});
