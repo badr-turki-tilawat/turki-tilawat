@@ -1,4 +1,5 @@
-window.AUDIO=[{"id":"bt20261225Ish","t":"صلاة العشاء · 16 رجب 1448 هـ","a":"https://walid-shamsan-tilawat.github.io/badr-audio/m2558.mp3","s":"سورة النساء 163–170","m":"2026-12","k":"20261225","c":"f","d":221},
+window.AUDIO=[{"id":"bt20261226Ish","t":"صلاة العشاء · 17 رجب 1448 هـ","a":"https://walid-shamsan-tilawat.github.io/badr-audio/m2561.mp3","s":"سورة الانفطار و سورة الزلزلة","m":"2026-12","k":"20261226","c":"f","d":262},
+{"id":"bt20261225Ish","t":"صلاة العشاء · 16 رجب 1448 هـ","a":"https://walid-shamsan-tilawat.github.io/badr-audio/m2558.mp3","s":"سورة النساء 163–170","m":"2026-12","k":"20261225","c":"f","d":221},
 {"id":"bt20261222Ish","t":"صلاة العشاء · 13 رجب 1448 هـ","a":"https://walid-shamsan-tilawat.github.io/badr-audio/m2549.mp3","s":"سورة النساء 171–176","m":"2026-12","k":"20261222","c":"f","d":304},
 {"id":"bt20261221Ish","t":"صلاة العشاء · 12 رجب 1448 هـ","a":"https://walid-shamsan-tilawat.github.io/badr-audio/m2545.mp3","s":"سورة النازعات 15–46","m":"2026-12","k":"20261221","c":"f","d":287},
 {"id":"bt20261220Ish","t":"صلاة العشاء · 11 رجب 1448 هـ","a":"https://walid-shamsan-tilawat.github.io/badr-audio/m2541.mp3","s":"سورة المائدة 15–19","m":"2026-12","k":"20261220","c":"f","d":288},
